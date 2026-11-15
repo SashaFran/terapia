@@ -5,6 +5,7 @@ import TestBFQ from "../../components/Tests/TestBFQ/TestBFQ";
 import TestRaven from "../../components/Tests/TestRaven/TestRaven";
 import TestZulliger from "../../components/Tests/TestZulliger/TestZulliger";
 import TestBender from "../../components/Tests/TestBender/TestBender";
+import TestHombreBajoLaLluvia from "../../components/Tests/TestHombreBajoLaLluvia/TestHombreBajoLaLluvia";
 import {
   accessStore,
   abandonPatientTest,
@@ -87,6 +88,7 @@ function Assessment({ testId }: { testId: string | undefined }) {
     raven: TestRaven,
     zulliger: TestZulliger,
     bender: TestBender,
+    hombre_bajo_la_lluvia: TestHombreBajoLaLluvia,
   };
   const Test = tests[testId as keyof typeof tests];
 

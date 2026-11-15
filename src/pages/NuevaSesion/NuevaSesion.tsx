@@ -48,6 +48,11 @@ const TESTS = [
     nombre: "Raven",
     descripcion: "Inteligencia no verbal",
   },
+  {
+    id: "hombre_bajo_la_lluvia",
+    nombre: "Hombre bajo la lluvia",
+    descripcion: "Evaluación gráfica",
+  },
 ];
 
 export default function NuevaSesion({

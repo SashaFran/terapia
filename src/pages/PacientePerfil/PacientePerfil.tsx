@@ -188,6 +188,7 @@ export default function PacientePerfil() {
       zulliger: "Zulliger",
       bender: "Bender",
       raven: "Raven",
+      hombre_bajo_la_lluvia: "Hombre bajo la lluvia",
     };
 
     return (

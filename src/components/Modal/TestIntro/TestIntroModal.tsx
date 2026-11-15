@@ -45,10 +45,12 @@ export default function TestIntroModal({
     catch (error) { setStartError(error instanceof Error ? error.message : "No se pudo iniciar. Verifique la cámara y la conexión."); }
     finally { setStarting(false); }
   };
+  const close = () => window.history.back();
+
   return (
     <Modal
       abierto={true}
-      onCerrar={() => {}}
+      onCerrar={close}
       titulo=""
     >
       <div className={`${styles.intro}`}>

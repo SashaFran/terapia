@@ -162,9 +162,28 @@ export async function logoutPatient() {
   try { await accessAction("cerrar"); }
   finally { clearAccess(status.master ? "Sesión de pruebas cerrada." : "Su sesión finalizó y el acceso quedó inhabilitado."); }
 }
+async function refreshMasterAccess() {
+  if (!session || !status.master) return null;
+  const { data } = await startCall({ token: session.token });
+  if (data.esPacienteMaestro !== true || data.id !== session.pacienteId) {
+    throw new Error("La sesión de pruebas ya no está disponible.");
+  }
+  lastContact = Date.now();
+  emit({
+    testId: typeof data.testId === "string" ? data.testId : null,
+    inicioTestMs: typeof data.inicioTestMs === "number" ? data.inicioTestMs : null,
+    connectionLost: false,
+  });
+  return data;
+}
 export async function beginPatientTest(testId: string) {
-  if (status.master && status.testId === testId) return;
-  if (pendingAbandon || status.testId) throw new Error("Espere a que finalice la evaluación anterior.");
+  if (status.master) {
+    const current = await refreshMasterAccess();
+    if (current?.testId === testId) return;
+    pendingAbandon = null;
+  } else if (pendingAbandon || status.testId) {
+    throw new Error("Espere a que finalice la evaluación anterior.");
+  }
   if (!navigator.mediaDevices?.getUserMedia) throw new Error("Necesita una computadora con cámara y un navegador compatible.");
   const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
   stream.getTracks().forEach(track => track.stop());
@@ -184,4 +203,3 @@ export async function finishPatientTest(testId: string, resultado: unknown, onSa
   if (data.estado !== "activa" || data.testAbandonado) throw new Error("La evaluación quedó bloqueada.");
   onSaved?.(); emit({ testId: null, awayUntil: null, message: "" });
 }
-

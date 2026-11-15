@@ -17,6 +17,7 @@ interface Resultado {
   pacienteId?: string;
   observacionesIniciales?: string;
   archivoCaptura?: string;
+  archivoDibujo?: string;
   [key: string]: any;
 }
 
@@ -87,6 +88,9 @@ export async function descargarPdfResultado(
 
       fotoCaptura:
         resultado.archivoCaptura,
+
+      fotoDibujo:
+        resultado.archivoDibujo,
     });
 
   if (!(blob instanceof Blob)) {

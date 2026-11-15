@@ -5,7 +5,14 @@ import { HttpsError } from "firebase-functions/v1/https";
 // Cuenta exclusivamente ficticia, creada desde una callable protegida por admin.
 const ID = "spiderman-testing";
 const DNI = "99000001";
-const TESTS = ["k10", "bfq", "raven", "zulliger", "bender"];
+const TESTS = [
+  "k10",
+  "bfq",
+  "raven",
+  "zulliger",
+  "bender",
+  "hombre_bajo_la_lluvia",
+];
 
 export async function crearSpiderman() {
   const db = admin.firestore();

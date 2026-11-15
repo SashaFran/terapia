@@ -21,6 +21,7 @@ interface GenerarPdfResultadoParams {
   resultado: any;
   fotoDNI?: string;
   fotoCaptura?: string;
+  fotoDibujo?: string;
   devolverBlob?: boolean;
 }
 
@@ -1348,6 +1349,7 @@ async function dibujarVerificacionIdentidad(
           },
         );
       }
+
     } else {
       doc.setFont(
         "helvetica",
@@ -1374,6 +1376,56 @@ async function dibujarVerificacionIdentidad(
   }
 
   return y + cardHeight + 9;
+}
+
+async function dibujarDibujoEvaluacion(
+  doc: jsPDF,
+  y: number,
+  fotoDibujo?: string,
+) {
+  y = dibujarTituloSeccion(doc, "Dibujo realizado", y);
+
+  const width = PAGE.width - PAGE.marginX * 2;
+  const height = 125;
+
+  setFillColor(doc, COLORS.background);
+  setDrawColor(doc, COLORS.border);
+  doc.roundedRect(PAGE.marginX, y, width, height, 3, 3, "FD");
+
+  if (!fotoDibujo) {
+    setTextColor(doc, COLORS.muted);
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(9);
+    doc.text("No se cargó una imagen del dibujo.", PAGE.marginX + 6, y + 15);
+    return y + height + 10;
+  }
+
+  try {
+    const image = await cargarImagenBase64(fotoDibujo);
+    const medidas = calcularMedidasImagen(
+      image.width,
+      image.height,
+      width - 12,
+      height - 12,
+    );
+
+    doc.addImage(
+      image.data,
+      image.format,
+      PAGE.marginX + (width - medidas.width) / 2,
+      y + (height - medidas.height) / 2,
+      medidas.width,
+      medidas.height,
+    );
+  } catch (error) {
+    console.error("Error cargando imagen del dibujo:", error);
+    setTextColor(doc, COLORS.muted);
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(9);
+    doc.text("No se pudo cargar la imagen del dibujo.", PAGE.marginX + 6, y + 15);
+  }
+
+  return y + height + 10;
 }
 
 /* =========================================================
@@ -2485,6 +2537,7 @@ export async function generarPdfResultado({
   resultado,
   fotoDNI,
   fotoCaptura,
+  fotoDibujo,
   devolverBlob = false,
 }: GenerarPdfResultadoParams) {
   const doc =
@@ -2604,6 +2657,13 @@ export async function generarPdfResultado({
       resultado,
       control,
     );
+  } else if (testId === "hombre_bajo_la_lluvia") {
+    const dibujoY = await dibujarDibujoEvaluacion(
+      doc,
+      control.getY(),
+      fotoDibujo,
+    );
+    control.setY(dibujoY);
   } else {
     dibujarFallback(
       doc,

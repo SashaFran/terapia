@@ -2,6 +2,7 @@
 import { logoutPatient } from "../../../utils/patientAccess";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import LogoutRounded from "@mui/icons-material/LogoutRounded";
 import {
   collection,
   onSnapshot,
@@ -27,6 +28,7 @@ const NOMBRES_TESTS: Record<string, string> = {
   zulliger: "Test de Zulliger",
   bender: "Test Gestáltico Visomotor de Bender",
   raven: "Matrices Progresivas de Raven",
+  hombre_bajo_la_lluvia: "Hombre bajo la lluvia",
 };
 
 const DESCRIPCIONES_TESTS: Record<string, string> = {
@@ -37,6 +39,8 @@ const DESCRIPCIONES_TESTS: Record<string, string> = {
   bender: "Evaluación de integración visomotora.",
   raven:
     "Evaluación de razonamiento y capacidad de resolución.",
+  hombre_bajo_la_lluvia:
+    "Dibujo libre de una persona bajo la lluvia.",
 };
 
 /* =====================================================
@@ -529,9 +533,11 @@ export default function TestsPaciente() {
 
           <BotonPersonalizado
             variant="secondary"
+            className={styles.logoutButton}
             onClick={cerrarSesion}
             disabled={false}
           >
+            <LogoutRounded fontSize="small" />
             Cerrar sesión
           </BotonPersonalizado>
         </section>

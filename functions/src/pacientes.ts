@@ -8,6 +8,7 @@ const testsDisponibles = new Set([
   "zulliger",
   "bender",
   "raven",
+  "hombre_bajo_la_lluvia",
 ]);
 
 const bloqueos = new Set<string>();

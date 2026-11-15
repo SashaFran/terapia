@@ -7,6 +7,7 @@ const testsDisponibles = new Set([
   "zulliger",
   "bender",
   "raven",
+  "hombre_bajo_la_lluvia",
 ]);
 
 export async function crearSesion(data: Record<string, unknown>) {

@@ -559,6 +559,36 @@
   line-height: 1.6;
 }
 
+.container .logoutButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: auto;
+  min-width: 180px;
+  height: auto;
+  margin: 0;
+  padding: 13px 16px;
+  color: #ff958b;
+  background: transparent;
+  border: 0;
+  border-radius: 10px;
+  font-size: var(--font-size-small);
+  font-weight: 700;
+}
+
+.container .logoutButton:hover {
+  color: #ffb0a8;
+  background: #2a2521;
+  border-color: transparent;
+}
+
+.container .logoutButton svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+}
+
 /* =====================================================
    CARGA
    ===================================================== */

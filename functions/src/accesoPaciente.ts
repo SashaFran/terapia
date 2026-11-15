@@ -4,6 +4,14 @@ import { HttpsError } from "firebase-functions/v1/https";
 
 export const GRACIA_MS = 120000;
 const DURACION_TEST_MS = 30 * 60000;
+const SPIDERMAN_TESTS = [
+  "k10",
+  "bfq",
+  "raven",
+  "zulliger",
+  "bender",
+  "hombre_bajo_la_lluvia",
+];
 const hash = (value: string) =>
   createHash("sha256").update(value).digest("hex");
 const deny = (
@@ -89,6 +97,23 @@ export async function iniciarAcceso(uid: string, token: string) {
     if (esMaestro(patient)) {
       if (patient.activo === false)
         throw deny("La cuenta de pruebas fue revocada.");
+      const assignments = await tx.get(
+        db.collection("asignaciones").where("pacienteId", "==", ref.id),
+      );
+      const assignedTests = new Set(
+        assignments.docs.map((assignment) => assignment.data().testId),
+      );
+      for (const testId of SPIDERMAN_TESTS) {
+        if (!assignedTests.has(testId)) {
+          tx.create(db.collection("asignaciones").doc(), {
+            pacienteId: ref.id,
+            testId,
+            estado: "pendiente",
+            fechaAsignacion: admin.firestore.FieldValue.serverTimestamp(),
+            fechaCompletado: null,
+          });
+        }
+      }
       if (access?.estado === "activa" && access.tokenHash === hash(token)) {
         const nuevoVencimiento = now + GRACIA_MS;
 
@@ -279,6 +304,23 @@ export async function operarAcceso(
     let currentTest = access.testId as string | null;
     let fueraHastaMs = access.fueraHastaMs as number | null;
     let testAbandonado: string | null = null;
+    if (
+      maestro &&
+      currentTest &&
+      !assignments.docs.some(
+        (d) =>
+          d.data().testId === currentTest &&
+          d.data().estado === "en_curso",
+      )
+    ) {
+      currentTest = null;
+      fueraHastaMs = null;
+      tx.update(accessRef, {
+        testId: null,
+        inicioTestMs: null,
+        fueraHastaMs: null,
+      });
+    }
     const abandon = (testId: string, motivo: string) => {
       assignments.docs
         .filter(
@@ -365,6 +407,9 @@ export async function operarAcceso(
         "resumenClinico",
         "archivoCaptura",
         "captura_public_id",
+        "archivoDibujo",
+        "archivoDibujoPublicId",
+        "archivoDibujoNombre",
       ]) {
         if (incoming[key] !== undefined) safe[key] = incoming[key];
       }

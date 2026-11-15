@@ -22,6 +22,11 @@ const TESTS = [
   { id: "zulliger", nombre: "Zulliger", descripcion: "Técnica proyectiva" },
   { id: "bender", nombre: "Bender", descripcion: "Evaluación visomotora" },
   { id: "raven", nombre: "Raven", descripcion: "Matrices progresivas" },
+  {
+    id: "hombre_bajo_la_lluvia",
+    nombre: "Hombre bajo la lluvia",
+    descripcion: "Evaluación gráfica",
+  },
 ];
 
 type Modo = "ninguno" | "abandonados" | "manual";

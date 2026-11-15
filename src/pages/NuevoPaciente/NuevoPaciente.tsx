@@ -33,6 +33,11 @@ const TESTS_DISPONIBLES = [
     nombre: "Raven",
     descripcion: "Matrices progresivas",
   },
+  {
+    id: "hombre_bajo_la_lluvia",
+    nombre: "Hombre bajo la lluvia",
+    descripcion: "Evaluación gráfica",
+  },
 ];
 
 export default function NuevoPaciente({ onClose, onPacienteCreado }: any) {

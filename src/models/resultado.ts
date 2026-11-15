@@ -5,6 +5,9 @@ export type Resultado = {
   pacienteId: string;
   testId: string;
   archivoCaptura?: string;
+  archivoDibujo?: string;
+  archivoDibujoPublicId?: string | null;
+  archivoDibujoNombre?: string;
   observacionesIniciales?: string;
   captura_public_id?: string;
   tiempoTotalMs?: number | null;
