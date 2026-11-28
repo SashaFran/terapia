@@ -16,7 +16,7 @@
   box-sizing: border-box;
   overflow: hidden;
 
-  background: #494740;
+  background: var(--app-bg);
 
   font-family: var(--font-family-body);
 }
@@ -499,7 +499,7 @@
 
   overflow: hidden;
 
-  background: var(--gris-dark);
+  background: var(--surface);
   border-radius: 1.75rem;
 
   box-shadow:
@@ -549,12 +549,7 @@
   overflow: hidden;
 
   background:
-    linear-gradient(
-      145deg,
-      #ffd24c 0%,
-      var(--naranja) 43%,
-      var(--naranja2) 115%
-    );
+    var(--hero-background);
 }
 
 .presentationTexture {
@@ -613,7 +608,7 @@
 }
 
 .brandText strong {
-  color: var(--gris-dark);
+  color: var(--hero-text);
   text-transform: uppercase;
   font-size: var(--font-size-h3);
   font-weight: var(--font-regular);
@@ -651,7 +646,7 @@
 .presentationEyebrow {
   margin: 0 0 1rem;
 
-  color: var(--gris-dark);
+  color: var(--hero-text);
 
   font-size: var(--font-size-small);
   font-weight: var(--font-bold);
@@ -675,7 +670,7 @@
 }
 
 .introduction h1 span {
-  color: var(--beige);
+  color: var(--accent);
   font-weight: var(--font-regular);
 }
 
@@ -800,8 +795,8 @@ display: grid;
   place-items: center;
   width: 100%;
   padding: 4rem;
-  color: var(--beige);
-  background: var(--gris-dark);
+  color: var(--text-primary);
+  background: var(--surface);
 }
 
 .loginContent {
@@ -838,7 +833,7 @@ display: grid;
 }
 
 .backButton:hover:not(:disabled) {
-  color: var(--beige);
+  color: var(--accent);
 
   transform: translateX(-0.15rem);
 }
@@ -873,7 +868,7 @@ display: grid;
 .loginHeader h2 {
   margin: 0;
 
-  color: var(--beige);
+  color: var(--text-primary);
 
   font-family: var(--font-family-header);
   font-size: clamp(2rem, 3.2vw, 2.75rem);
@@ -917,7 +912,7 @@ display: grid;
 }
 
 .field label {
-  color: var(--beige);
+  color: var(--text-primary);
 
   font-size: var(--font-size-small);
   font-weight: var(--font-bold);
@@ -937,22 +932,9 @@ display: grid;
 
   box-sizing: border-box;
 
-  color: var(--beige);
-
-  background:
-    color-mix(
-      in srgb,
-      var(--beige) 4%,
-      var(--gris-dark)
-    );
-
-  border:
-    0.0625rem solid
-    color-mix(
-      in srgb,
-      var(--beige) 12%,
-      transparent
-    );
+  color: var(--text-primary);
+  background: var(--surface-subtle);
+  border: 1px solid var(--control-border);
 
   border-radius: 0.7rem;
   outline: none;
@@ -976,24 +958,12 @@ display: grid;
 }
 
 .field input:hover:not(:disabled) {
-  border-color:
-    color-mix(
-      in srgb,
-      var(--beige) 20%,
-      transparent
-    );
+  border-color: var(--border-strong);
 }
 
 .field input:focus {
-  border-color: var(--naranja);
-
-  box-shadow:
-    0 0 0 0.18rem
-    color-mix(
-      in srgb,
-      var(--naranja) 12%,
-      transparent
-    );
+  border-color: var(--focus-color);
+  box-shadow: 0 0 0 0.18rem var(--accent-soft);
 }
 
 .field input:disabled {
@@ -1035,7 +1005,7 @@ display: grid;
 }
 
 .passwordToggle:hover:not(:disabled) {
-  color: var(--beige);
+  color: var(--accent);
 }
 
 
@@ -1247,20 +1217,8 @@ display: grid;
 
   color: inherit;
 
-  background:
-    color-mix(
-      in srgb,
-      var(--beige) 4%,
-      var(--gris-dark)
-    );
-
-  border:
-    0.0625rem solid
-    color-mix(
-      in srgb,
-      var(--beige) 10%,
-      transparent
-    );
+  background: var(--surface-muted);
+  border: 1px solid var(--border-default);
 
   border-radius: 0.7rem;
 
@@ -1276,19 +1234,8 @@ display: grid;
 }
 
 .patientAccess:hover:not(:disabled) {
-  background:
-    color-mix(
-      in srgb,
-      var(--beige) 7%,
-      var(--gris-dark)
-    );
-
-  border-color:
-    color-mix(
-      in srgb,
-      var(--naranja) 30%,
-      transparent
-    );
+  background: var(--surface-selected);
+  border-color: var(--accent-border);
 
   transform: translateY(-0.1rem);
 }
@@ -1301,7 +1248,7 @@ display: grid;
 }
 
 .patientAccessContent strong {
-  color: var(--beige);
+  color: var(--text-primary);
 
   font-size: var(--font-size-small);
   font-weight: var(--font-bold);
@@ -1458,6 +1405,49 @@ display: grid;
   -webkit-tap-highlight-color: transparent;
 }
 
+.page {
+  color: var(--text-primary);
+  background: var(--app-bg);
+}
+
+.shell {
+  background: var(--surface);
+  border: 1px solid var(--border-default);
+}
+
+.presentation {
+  color: var(--hero-text);
+  background: var(--hero-background);
+}
+
+.presentation :is(h1, h2, h3, p, strong) {
+  color: var(--hero-text);
+}
+
+.presentation h1 span {
+  color: var(--accent);
+}
+
+.loginPanel {
+  color: var(--text-primary);
+  background: var(--surface);
+}
+
+.loginPanel :is(h2, h3, label) {
+  color: var(--text-primary);
+}
+
+.loginPanel .field input {
+  color: var(--text-primary);
+  background: var(--surface-subtle);
+  border-color: var(--control-border);
+}
+
+.loginPanel .field input:focus {
+  border-color: var(--focus-color);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
 .field input:focus-visible,
 .patientAccess:focus-visible,
 .backButton:focus-visible,
@@ -1490,7 +1480,7 @@ display: grid;
     overflow-y: auto;
 
     box-sizing: border-box;
-    background: #211f1b;
+    background: var(--surface);
   }
 
   .shell {
@@ -1575,7 +1565,7 @@ display: grid;
     margin-bottom: 28px;
 
     white-space: nowrap;
-   
+
   }
 
   .loginHeader {

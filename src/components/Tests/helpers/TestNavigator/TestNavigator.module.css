@@ -1,5 +1,5 @@
 .navigator {
-  --accent: #ffad00;
+  --accent: var(--accent);
 
   display: flex;
   flex-direction: column;
@@ -9,8 +9,8 @@
   min-width: 0;
   padding: 24px;
 
-  background: #211f1c;
-  border: 1px solid rgba(255, 255, 255, 0.085);
+  background: var(--surface);
+  border: 1px solid var(--border-default);
   border-radius: 14px;
   box-sizing: border-box;
 }
@@ -34,14 +34,14 @@
 
 .navigatorHeader h2 {
   margin: 0;
-  color: #f7f4ed;
+  color: var(--text-primary);
   font-size: 18px;
   font-weight: 750;
 }
 
 .navigatorHeader p {
   margin: 8px 0 0;
-  color: #a7a29a;
+  color: var(--text-secondary);
   font-size: 12px;
   line-height: 1.6;
 }
@@ -71,7 +71,7 @@
 
 .progressFill {
   height: 100%;
-  background: linear-gradient(90deg, #ffad00, #ff9000);
+  background: linear-gradient(90deg, var(--accent), #ff9000);
   border-radius: inherit;
   transition: width 0.25s ease;
 }
@@ -160,7 +160,7 @@
   flex-wrap: wrap;
   gap: 18px;
 
-  color: #a7a29a;
+  color: var(--text-secondary);
   font-size: 11px;
 }
 
@@ -182,7 +182,7 @@
 }
 
 .legendCurrent {
-  background: #ffad00;
+  background: var(--accent);
 }
 
 .legendPending {

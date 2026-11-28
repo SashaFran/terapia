@@ -5,12 +5,12 @@
    ===================================================== */
 
 .page {
-  --bender-bg: #11110f;
-  --bender-card: #211f1c;
-  --bender-text: #f7f4ed;
-  --bender-muted: #a7a29a;
-  --bender-accent: #ffad00;
-  --bender-border: rgba(255, 255, 255, 0.085);
+  --bender-bg: var(--app-bg);
+  --bender-card: var(--surface);
+  --bender-text: var(--text-primary);
+  --bender-muted: var(--text-secondary);
+  --bender-accent: var(--accent);
+  --bender-border: var(--border-default);
 
   display: flex;
   flex-direction: column;
@@ -208,7 +208,7 @@
 
   padding: 26px 28px 28px;
 
-  background: #1b1a18;
+  background: var(--surface-muted);
   border-top: 1px solid var(--bender-border);
 }
 

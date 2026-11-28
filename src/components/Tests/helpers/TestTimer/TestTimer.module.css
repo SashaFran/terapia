@@ -3,7 +3,7 @@
    ========================================== */
 
 .timerPanel {
-  --timer-accent: #ffad00;
+  --timer-accent: var(--accent);
 
   display: flex;
   flex-direction: column;
@@ -15,7 +15,7 @@
   min-width: 11.25rem;
   padding: 16px 20px;
 
-  background: #2b251c;
+  background: var(--surface-muted);
   border: 1px solid rgba(255, 173, 0, 0.15);
   border-radius: 12px;
 
@@ -23,7 +23,7 @@
 }
 
 .timerLabel {
-  color: #c1b4a0;
+  color: var(--text-secondary);
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.1em;

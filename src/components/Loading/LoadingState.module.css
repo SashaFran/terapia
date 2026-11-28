@@ -28,7 +28,7 @@
   content: "";
   width: 11px;
   height: 11px;
-  background: linear-gradient(135deg, #ffb000, #ff6538);
+  background: linear-gradient(135deg, var(--accent), #ff6538);
   border-radius: 50%;
   animation: dashboardPulse 1.2s ease-in-out infinite;
 }

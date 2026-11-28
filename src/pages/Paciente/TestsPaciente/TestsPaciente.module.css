@@ -5,14 +5,14 @@
    ===================================================== */
 
 .container {
-  --patient-bg: #11110f;
-  --patient-panel: #211f1c;
-  --patient-elevated: #24231f;
-  --patient-text: #f7f4ed;
-  --patient-muted: #9c9a92;
-  --patient-accent: #ffad00;
-  --patient-orange: #ff7900;
-  --patient-danger: #ff4938;
+  --patient-bg: var(--app-bg);
+  --patient-panel: var(--surface);
+  --patient-elevated: var(--surface-muted);
+  --patient-text: var(--text-primary);
+  --patient-muted: var(--text-secondary);
+  --patient-accent: var(--accent);
+  --patient-orange: var(--naranja);
+  --patient-danger: var(--rojo);
   --patient-border: rgba(255, 255, 255, 0.075);
 
   width: 100%;
@@ -59,10 +59,10 @@
   background:
     linear-gradient(
       110deg,
-      #ffc52f 0%,
+      var(--accent) 0%,
       var(--naranja) 38%,
       var(--naranja2) 68%,
-      #ff4938 100%
+      var(--rojo) 100%
     );
 }
 
@@ -271,9 +271,9 @@
 
   background: linear-gradient(
     90deg,
-    #ffad00 0%,
-    #ff7900 55%,
-    #ff4938 100%
+    var(--accent) 0%,
+    var(--naranja) 55%,
+    var(--rojo) 100%
   );
 
   transition: width 0.35s ease;
@@ -414,7 +414,7 @@
   width: 44px;
   height: 44px;
 
-  background: #38201d;
+  background: var(--surface-warm);
   color: var(--patient-accent);
   border-radius: 11px;
 
@@ -475,7 +475,7 @@
 }
 
 .container .completed {
-  color: #73c98f;
+  color: var(--success-text);
   background: rgba(115, 201, 143, 0.12);
 }
 
@@ -500,7 +500,7 @@
 }
 
 .container .doneText {
-  color: #73c98f;
+  color: var(--success-text);
   font-size: 12px;
   font-weight: 700;
 }
@@ -539,7 +539,7 @@
   display: block;
   margin-bottom: 8px;
 
-  color: #73c98f;
+  color: var(--success-text);
   font-size: var(--font-size-mid);
   font-weight: 800;
   letter-spacing: 0.12em;

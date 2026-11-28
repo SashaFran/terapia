@@ -13,12 +13,12 @@
 
   gap: 26px;
 padding: 1.5rem;
-  color: #f4f2eb;
+  color: var(--text-primary);
 }
-  
+
 
 .warning{
-  color: #ffb000;
+  color: var(--accent);
 }
 
 /* =========================================================
@@ -42,7 +42,7 @@ padding: 1.5rem;
 .eyebrow {
   margin: 0 0 6px;
 
-  color: #ffb000;
+  color: var(--accent);
 
   font-size: var(--font-size-small);
   font-weight: 800;
@@ -61,7 +61,7 @@ padding: 1.5rem;
 .titleRow h1 {
   margin: 0;
 
-  color: #f4f2eb;
+  color: var(--text-primary);
 
   font-family: var(--font-family-header);
   font-size: var(--font-size-h1);
@@ -106,7 +106,7 @@ padding: 1.5rem;
   padding: 0;
 
   color: #aaa79f;
-  background: #211f1b;
+  background: var(--surface);
 
   border: 1px solid rgba(255, 255, 255, 0.09);
   border-radius: 8px;
@@ -125,9 +125,9 @@ padding: 1.5rem;
 
 .backButton:hover {
   color: #17140d;
-  background: #ffb000;
+  background: var(--accent);
 
-  border-color: #ffb000;
+  border-color: var(--accent);
 
   transform: translateX(-2px);
 }
@@ -158,8 +158,8 @@ padding: 1.5rem;
 
   padding: 20px;
 
-  color: #f4f2eb;
-  background: #211f1b;
+  color: var(--text-primary);
+  background: var(--surface);
 
   border: 1px solid rgba(255, 255, 255, 0.07);
   border-radius: 15px;
@@ -190,7 +190,7 @@ padding: 1.5rem;
   width: 7px;
   height: 7px;
 
-  background: #ffb000;
+  background: var(--accent);
 
   border-radius: 50%;
 }
@@ -213,7 +213,7 @@ padding: 1.5rem;
 }
 
 .metricNumber {
-  color: #f4f2eb;
+  color: var(--text-primary);
 
   font-family: var(--font-family-header);
   font-size: var(--font-size-h2);
@@ -224,7 +224,7 @@ padding: 1.5rem;
 }
 
 .metricNumber span {
-  color: #77756e;
+  color: var(--text-muted);
 
   font-size: var(--font-size-small);
   font-weight: 500;
@@ -253,7 +253,7 @@ justify-content: space-around;
 }
 
 .accessDates strong {
-  color: #f4f2eb;
+  color: var(--text-primary);
 
   font-family: var(--font-family-header);
   font-size: var(--font-size-medium);
@@ -261,7 +261,7 @@ justify-content: space-around;
 }
 
 .dateArrow {
-  color: #ffb000;
+  color: var(--accent);
 
   font-size: var(--font-size-medium);
 }
@@ -332,7 +332,7 @@ justify-content: space-around;
   min-width: 0;
   overflow: hidden;
 
-  background: #211f1b;
+  background: var(--surface);
 
   border: 1px solid rgba(255, 255, 255, 0.07);
   border-radius: 15px;
@@ -356,7 +356,7 @@ justify-content: space-around;
 .cardHeader h2 {
   margin: 0;
 
-  color: #f4f2eb;
+  color: var(--text-primary);
 
   font-family: var(--font-family-header);
   font-size: var(--font-size-medium);
@@ -366,7 +366,7 @@ justify-content: space-around;
 .cardHeader p {
   margin: 4px 0 0;
 
-  color: #77756e;
+  color: var(--text-muted);
 
   font-size: var(--font-size-small);
 }
@@ -398,7 +398,7 @@ justify-content: space-around;
 
   padding: 10px 20px;
 
-  color: #77756e;
+  color: var(--text-muted);
 
   font-size: var(--font-size-small);
   font-weight: 700;
@@ -441,7 +441,7 @@ justify-content: space-around;
 }
 
 .testName {
-  color: #f4f2eb;
+  color: var(--text-primary);
 
   font-size: var(--font-size-small);
   font-weight: 700;
@@ -454,13 +454,13 @@ justify-content: space-around;
 
 .actionCell{
   /* 🚀 Esto activa Flexbox dentro de la celda */
-  display: flex; 
-  
+  display: flex;
+
   /* 🚀 Centra el contenido horizontalmente (izquierda a derecha) */
-  justify-content: center; 
-  
+  justify-content: center;
+
   /* 🚀 Centra el contenido verticalmente (arriba a abajo) */
-  align-items: center; 
+  align-items: center;
 
 }
 
@@ -560,7 +560,7 @@ justify-content: space-around;
 
   padding: 0;
 
-  color: #ffb000;
+  color: var(--accent);
   background: transparent;
 
   border: 0;
@@ -590,13 +590,13 @@ gap: 0.5rem;
 }
 
 .muted {
-  color: #66645e;
+  color: var(--text-secondary);
 }
 
 .emptyTable {
   height: 105px !important;
 
-  color: #77756e !important;
+  color: var(--text-muted) !important;
 
   font-size: var(--font-size-small) !important;
 
@@ -657,7 +657,7 @@ gap: 0.5rem;
 .dangerZone h3 {
   margin: 0;
 
-  color: #f4f2eb;
+  color: var(--text-primary);
 
   font-size: var(--font-size-small);
   font-weight: 700;
@@ -736,8 +736,8 @@ gap: 0.5rem;
 
   padding: 22px;
 
-  color: #f4f2eb;
-  background: #211f1b;
+  color: var(--text-primary);
+  background: var(--surface);
 
   border: 1px solid rgba(255, 255, 255, 0.09);
   border-radius: 18px;
@@ -759,7 +759,7 @@ gap: 0.5rem;
 .modalEyebrow {
   margin: 0 0 4px;
 
-  color: #ffb000;
+  color: var(--accent);
 
   font-size: var(--font-size-small);
   font-weight: 800;
@@ -771,7 +771,7 @@ gap: 0.5rem;
 .dniModalHeader h2 {
   margin: 0;
 
-  color: #f4f2eb;
+  color: var(--text-primary);
 
   font-family: var(--font-family-header);
   font-size: var(--font-size-large);
@@ -814,9 +814,9 @@ gap: 0.5rem;
 
 .closeModal:hover {
   color: #17140d;
-  background: #ffb000;
+  background: var(--accent);
 
-  border-color: #ffb000;
+  border-color: var(--accent);
 }
 
 .documentStatus {
@@ -877,7 +877,7 @@ gap: 0.5rem;
 
   margin: 14px 0 0 auto;
 
-  color: #ffb000;
+  color: var(--accent);
 
   font-size: var(--font-size-small);
   font-weight: 600;
@@ -930,7 +930,7 @@ gap: 0.5rem;
 }
 
 .noDocument strong {
-  color: #f4f2eb;
+  color: var(--text-primary);
 
   font-size: var(--font-size-small);
 }
@@ -938,7 +938,7 @@ gap: 0.5rem;
 .noDocument p {
   margin: 4px 0 0;
 
-  color: #77756e;
+  color: var(--text-muted);
 
   font-size: var(--font-size-small);
 }
@@ -978,7 +978,7 @@ gap: 0.5rem;
   width: 38px;
   height: 38px;
 
-  background: #211f1b;
+  background: var(--surface);
 
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 50%;
@@ -991,7 +991,7 @@ gap: 0.5rem;
   background:
     linear-gradient(
       135deg,
-      #ffb000,
+      var(--accent),
       #ff6538
     );
 
@@ -1305,7 +1305,7 @@ gap: 0.5rem;
     align-items: stretch;
     justify-items: stretch;
     padding: 0;
-    background: #11110f;
+    background: var(--app-bg);
     backdrop-filter: none;
   }
 
@@ -1321,7 +1321,7 @@ gap: 0.5rem;
     overflow-x: hidden;
     overflow-y: auto;
 
-    background: #211f1b;
+    background: var(--surface);
     border: 0;
     border-radius: 0;
     box-shadow: none;
@@ -1337,7 +1337,7 @@ gap: 0.5rem;
     margin: 0;
     padding: 18px 16px;
 
-    background: #211f1b;
+    background: var(--surface);
     border-bottom: 1px solid
       rgba(255, 255, 255, 0.08);
   }

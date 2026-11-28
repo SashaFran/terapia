@@ -1,10 +1,10 @@
 .page {
-  --test-bg: #11110f;
-  --test-card: #211f1c;
-  --test-text: #f7f4ed;
-  --test-muted: #a7a29a;
-  --test-accent: #ffad00;
-  --test-border: rgba(255, 255, 255, 0.085);
+  --test-bg: var(--app-bg);
+  --test-card: var(--surface);
+  --test-text: var(--text-primary);
+  --test-muted: var(--text-secondary);
+  --test-accent: var(--accent);
+  --test-border: var(--border-default);
 
   display: flex;
   flex-direction: column;
@@ -96,7 +96,7 @@
   width: 100%;
   padding: 12px;
   color: var(--test-text);
-  background: #1b1a18;
+  background: var(--surface-muted);
   border: 1px solid var(--test-border);
   border-radius: 8px;
 }

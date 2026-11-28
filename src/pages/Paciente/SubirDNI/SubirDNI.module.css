@@ -24,7 +24,7 @@
       rgba(255, 173, 0, 0.065),
       transparent 60%
     ),
-    #211f1c;
+    var(--surface);
 
   border: 1px solid rgba(255, 255, 255, 0.075);
   border-radius: 16px;
@@ -50,7 +50,7 @@
   border: 1px solid rgba(255, 173, 0, 0.25);
   border-radius: 50%;
 
-  color: #ffad00;
+  color: var(--accent);
   font-size: 36px;
   font-weight: 700;
   line-height: 1;
@@ -89,7 +89,7 @@
   border: 1px solid rgba(255, 173, 0, 0.16);
   border-radius: 6px;
 
-  color: #ffad00;
+  color: var(--accent);
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.14em;
@@ -103,7 +103,7 @@
   max-width: 650px;
   margin: 0 0 14px;
 
-  color: #f7f4ed;
+  color: var(--text-primary);
   font-size: clamp(22px, 2.5vw, 30px);
   font-weight: 800;
   line-height: 1.25;
@@ -168,7 +168,7 @@
   border: 1px solid rgba(255, 255, 255, 0.17);
   border-radius: 10px;
 
-  color: #f7f4ed;
+  color: var(--text-primary);
   font-family: inherit;
   font-size: 12px;
   font-weight: 700;
@@ -184,11 +184,11 @@
 .container .replaceButton:hover {
   background: rgba(255, 255, 255, 0.055);
   border-color: rgba(255, 173, 0, 0.45);
-  color: #ffad00;
+  color: var(--accent);
 }
 
 .container .replaceButton:focus-visible {
-  outline: 2px solid #ffad00;
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
@@ -238,11 +238,11 @@
 }
 
 .container {
-  --patient-bg: #11110f;
-  --patient-panel: #211f1c;
-  --patient-text: #f7f4ed;
-  --patient-muted: #9c9a92;
-  --patient-accent: #ffad00;
+  --patient-bg: var(--app-bg);
+  --patient-panel: var(--surface);
+  --patient-text: var(--text-primary);
+  --patient-muted: var(--text-secondary);
+  --patient-accent: var(--accent);
   --patient-border: rgba(255, 255, 255, 0.075);
 
   width: 100%;
@@ -320,7 +320,7 @@
   margin: 0;
   padding: 20px;
 
-  background: #211f1c;
+  background: var(--surface);
   border: 1px solid var(--patient-border);
   border-radius: 14px;
 }
@@ -336,8 +336,8 @@
   height: 44px;
   margin: 0;
 
-  background: #38201d;
-  color: #ffad00;
+  background: var(--surface-warm);
+  color: var(--accent);
   border-radius: 11px;
 
   font-size: 12px;
@@ -356,7 +356,7 @@
 
 .container .infoGrid .infoItem h3 {
   margin: 0;
-  color: #f7f4ed;
+  color: var(--text-primary);
   font-size: 14px;
   font-weight: 700;
   line-height: 1.35;
@@ -364,7 +364,7 @@
 
 .container .infoGrid .infoItem p {
   margin: 0;
-  color: #9c9a92;
+  color: var(--text-secondary);
   font-size: 12px;
   line-height: 1.5;
 }
@@ -377,7 +377,7 @@
   margin: 0;
   padding: 24px;
 
-  background: #211f1c;
+  background: var(--surface);
   border: 1px solid var(--patient-border);
   border-radius: 14px;
 }
@@ -401,7 +401,7 @@ border: 1px solid var(--patient-border);
   margin: 0 1rem 0 0;
 }
 .container .uploadHeader .sectionLabel {
-  color: #ffad00;
+  color: var(--accent);
   font-size: var(--font-size-small);
   font-weight: 400;
   letter-spacing: 0.12em;
@@ -409,14 +409,14 @@ border: 1px solid var(--patient-border);
 
 .container .uploadHeader h2 {
   margin: 0;
-  color: #f7f4ed;
+  color: var(--text-primary);
   font-size: 18px;
   font-weight: 700;
 }
 
 .container .uploadHeader p {
   margin: 8px 0 0;
-  color: #9c9a92;
+  color: var(--text-secondary);
   font-size: 12px;
 }
 
@@ -436,7 +436,7 @@ border: 1px solid var(--patient-border);
 
 .container .dropArea:hover {
   background: #24221e;
-  border-color: #ffad00;
+  border-color: var(--accent);
 }
 
 .selectText {
@@ -449,12 +449,12 @@ border: 1px solid var(--patient-border);
 
 .container .selectText strong,
 .container .fileInfo strong {
-  color: #f7f4ed;
+  color: var(--text-primary);
 }
 
 .container .selectText span,
 .container .fileInfo span {
-  color: #9c9a92;
+  color: var(--text-secondary);
 }
 
 .privacy{
@@ -477,7 +477,7 @@ border: 1px solid var(--patient-border);
 }
 
 .container .privacy p {
-  color: #9c9a92;
+  color: var(--text-secondary);
   font-size: 12px;
   line-height: 1.6;
 }
@@ -489,19 +489,19 @@ border: 1px solid var(--patient-border);
   width: 100%;
   max-width: none;
   margin: 0;
-  background: #211f1c;
+  background: var(--surface);
   border: 1px solid var(--patient-border);
   border-radius: 14px;
 }
 
 .container .documentReadyContent h2,
 .container .uploadComplete h2 {
-  color: #f7f4ed;
+  color: var(--text-primary);
 }
 
 .container .documentReadyContent p,
 .container .uploadComplete p {
-  color: #9c9a92;
+  color: var(--text-secondary);
 }
 
 /* Responsive */

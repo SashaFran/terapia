@@ -5,12 +5,12 @@
    ===================================================== */
 
 .page {
-  --raven-bg: #11110f;
-  --raven-card: #211f1c;
-  --raven-text: #f7f4ed;
-  --raven-muted: #a7a29a;
-  --raven-accent: #ffad00;
-  --raven-border: rgba(255, 255, 255, 0.085);
+  --raven-bg: var(--app-bg);
+  --raven-card: var(--surface);
+  --raven-text: var(--text-primary);
+  --raven-muted: var(--text-secondary);
+  --raven-accent: var(--accent);
+  --raven-border: var(--border-default);
 
   display: flex;
   flex-direction: column;
@@ -225,7 +225,7 @@
   margin: 0;
   padding: 26px 28px 28px;
 
-  background: #1b1a18;
+  background: var(--surface-muted);
   border: 0;
   border-top: 1px solid var(--raven-border);
 }
@@ -274,7 +274,7 @@
   flex: 0 0 auto;
   padding: 8px 12px;
 
-  color: #ffad00;
+  color: var(--accent);
   background: rgba(255, 173, 0, 0.1);
   border: 1px solid rgba(255, 173, 0, 0.25);
   border-radius: 8px;
@@ -334,24 +334,24 @@
   top: 9px;
   right: 11px;
 
-  color: #11110f;
+  color: var(--app-bg);
   font-size: 14px;
   font-weight: 900;
 }
 
 .option:hover:not(:has(input:disabled)) {
   background: #3b342b;
-  border-color: #ffad00;
+  border-color: var(--accent);
   transform: translateY(-1px);
 }
 
 .optionSelected {
-  background: #ffad00;
-  border-color: #ffad00;
+  background: var(--accent);
+  border-color: var(--accent);
 }
 
 .optionSelected .optionNumber {
-  color: #11110f;
+  color: var(--app-bg);
 }
 
 .optionSelected:hover {
@@ -359,7 +359,7 @@
 }
 
 .option:has(input:focus-visible) {
-  outline: 3px solid #ffad00;
+  outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
 

@@ -38,8 +38,8 @@
 
   padding: 0;
 
-  color: #f4f2eb;
-  background: #211f1b;
+  color: var(--text-primary);
+  background: var(--surface);
 
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 16px;
@@ -69,8 +69,8 @@
 
   background: linear-gradient(
     90deg,
-    #ffb000,
-    #ff8800,
+    var(--accent),
+    var(--accent-hover),
     #ff4438
   );
 
@@ -101,7 +101,7 @@
 
 .modalContent::-webkit-scrollbar-track,
 .scrollbar::-webkit-scrollbar-track {
-  background: #211f1b;
+  background: var(--surface);
 }
 
 .modalContent::-webkit-scrollbar-thumb,
@@ -141,7 +141,7 @@
 
   margin-bottom: 0.28rem;
 
-  color: #ffb000;
+  color: var(--accent);
 
   font-size: var(--font-size-small);
   font-weight: 800;
@@ -153,7 +153,7 @@
 .modalHeader h2 {
   margin: 0;
 
-  color: #f4f2eb;
+  color: var(--text-primary);
 
   font-family: var(--font-family-header);
   font-size: var(--font-size-large);
@@ -211,9 +211,9 @@
 
 .closeButton:hover {
   color: #17140d;
-  background: #ffb000;
+  background: var(--accent);
 
-  border-color: #ffb000;
+  border-color: var(--accent);
 
   transform: rotate(4deg);
 }
@@ -281,7 +281,7 @@
 
 .modalContent input::placeholder,
 .modalContent textarea::placeholder {
-  color: #66645e;
+  color: var(--text-secondary);
 }
 
 .modalContent input:hover,
@@ -293,13 +293,13 @@
 .modalContent input:focus,
 .modalContent select:focus,
 .modalContent textarea:focus {
-  border-color: #ffb000;
+  border-color: var(--accent);
 }
 
 
 .modalContent option {
-  color: #f4f2eb;
-  background: #211f1b;
+  color: var(--text-primary);
+  background: var(--surface);
 }
 
 
@@ -324,7 +324,7 @@
    ========================================================= */
 
 .modalContent small {
-  color: #77756e;
+  color: var(--text-muted);
 
   font-size: var(--font-size-small);
 }
@@ -336,7 +336,7 @@
 
 .modalContent input[type="radio"],
 .modalContent input[type="checkbox"] {
-  accent-color: #ffb000;
+  accent-color: var(--accent);
 }
 
 
@@ -387,7 +387,7 @@
 
     padding: 0;
 
-    background: #11110f;
+    background: var(--app-bg);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
@@ -408,7 +408,7 @@
     overflow-y: auto;
     overscroll-behavior: contain;
 
-    background: #211f1b;
+    background: var(--surface);
 
     border: 0;
     border-radius: 0;
@@ -443,7 +443,7 @@
       16px
       14px;
 
-    background: #211f1b;
+    background: var(--surface);
     border-bottom: 1px solid
       rgba(255, 255, 255, 0.08);
   }

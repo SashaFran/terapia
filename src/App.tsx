@@ -1,4 +1,7 @@
 import { BrowserRouter, Routes, Route, Navigate, Outlet } from "react-router-dom";
+import { useEffect, useState } from "react";
+import LightModeRounded from "@mui/icons-material/LightModeRounded";
+import DarkModeRounded from "@mui/icons-material/DarkModeRounded";
 import Selector from "./pages/Selector/Selector";
 import AdminDashboard from "./pages/Dashboard/Dashboard";
 import AdminPacientes from "./pages/Pacientes/Pacientes";
@@ -20,6 +23,48 @@ import TestRunner from "./pages/TestRunner/TestRunner";
 import PatientSessionNotice from "./components/PatientSessionNotice";
 import styles from "./App.module.css";
 
+const THEME_STORAGE_KEY = "join-solution-theme";
+type Theme = "light" | "dark";
+
+function ThemeToggle() {
+  const [theme, setTheme] = useState<Theme>(() => {
+    try {
+      const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+      return savedTheme === "dark" || savedTheme === "light"
+        ? savedTheme
+        : "light";
+    } catch (error) {
+      console.warn("No se pudo leer el tema guardado:", error);
+      return "light";
+    }
+  });
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch (error) {
+      console.warn("No se pudo guardar la preferencia de tema:", error);
+    }
+  }, [theme]);
+
+  const nextTheme = theme === "light" ? "dark" : "light";
+  return (
+    <button
+      type="button"
+      className={styles.themeToggle}
+      onClick={() => setTheme(nextTheme)}
+      aria-label={`Cambiar al tema ${nextTheme === "dark" ? "nocturno" : "claro"}`}
+      aria-pressed={theme === "dark"}
+      title={`Cambiar al tema ${nextTheme === "dark" ? "nocturno" : "claro"}`}
+    >
+      {theme === "light" ? <DarkModeRounded /> : <LightModeRounded />}
+      <span>{theme === "light" ? "Tema nocturno" : "Tema claro"}</span>
+    </button>
+  );
+}
+
 function Shell({ patient = false }: { patient?: boolean }) {
   return (
     <div className={`${styles.layout} ${styles.adminLayout}`}>
@@ -39,6 +84,7 @@ export default function App() {
     <BrowserRouter basename="/">
       <AuthProvider>
         <PatientSessionNotice />
+        <ThemeToggle />
         <Routes>
           <Route path="/" element={<Selector />} />
           <Route path="/login" element={<LoginPaciente />} />

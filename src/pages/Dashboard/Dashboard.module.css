@@ -1,17 +1,16 @@
 .dashboard {
-  --dashboard-bg: #11110f;
-  --dashboard-panel: #1c1c19;
-  --dashboard-elevated: #24231f;
-
-  --dashboard-text: #f7f4ed;
-  --dashboard-muted: #9c9a92;
-
-  --dashboard-accent: var(--naranja);
-  --dashboard-orange: var(--naranja2);
+  --dashboard-bg: var(--app-bg);
+  --dashboard-panel: var(--card-bg);
+  --dashboard-elevated: var(--surface-muted);
+  --dashboard-border: var(--border-default);
+  --dashboard-text: var(--text-primary);
+  --dashboard-muted: var(--text-secondary);
+  --dashboard-accent: var(--accent);
+  --dashboard-orange: var(--naranja);
   --dashboard-danger: var(--rojo);
 
   min-height: 100%;
- /*  margin: -30px; */
+  /*  margin: -30px; */
 
   overflow: hidden;
 
@@ -38,13 +37,8 @@
   padding: 38px 32px 74px;
   overflow: hidden;
 
-  background: linear-gradient(110deg,
-      #ffc52f 0%,
-      var(--dashboard-accent) 38%,
-      var(--dashboard-orange) 68%,
-      #ff4938 100%);
-
-  color: #21190d;
+  background: var(--hero-background);
+  color: var(--hero-text);
 }
 
 .pageHeader::before,
@@ -92,22 +86,12 @@
   gap: var(--space-6);
 
   padding:
-    38px
-    32px
-    74px;
+    38px 32px 74px;
 
   overflow: hidden;
 
-  color: #21190d;
-
-  background:
-    linear-gradient(
-      110deg,
-      #ffc52f 0%,
-      var(--naranja) 38%,
-      var(--naranja2) 68%,
-      #ff4938 100%
-    );
+  color: var(--hero-text);
+  background: var(--hero-background);
 }
 
 .hero::before,
@@ -119,8 +103,7 @@
   content: "";
 
   border:
-    1px solid
-    rgba(123, 40, 27, 0.19);
+    1px solid rgba(123, 40, 27, 0.19);
 
   border-radius: 50%;
 }
@@ -141,8 +124,7 @@
   height: 420px;
 
   box-shadow:
-    0 0 0 58px
-    rgba(123, 40, 27, 0.13);
+    0 0 0 58px rgba(123, 40, 27, 0.13);
 }
 
 .heroCopy {
@@ -154,11 +136,9 @@
 .eyebrow,
 .kicker {
   margin:
-    0
-    0
-    var(--space-2);
+    0 0 var(--space-2);
 
-  color: #c28a00;
+  color: var(--accent);
 
   font-size:
     var(--font-size-small);
@@ -172,16 +152,14 @@
 }
 
 .hero .eyebrow {
-  color: #4e310b;
+  color: var(--accent);
 }
 
 .hero h1 {
   margin:
-    0
-    0
-    var(--space-2);
+    0 0 var(--space-2);
 
-  color: var(--gris-dark);
+  color: var(--hero-text);
 
   font-family:
     var(--font-family-header);
@@ -199,13 +177,13 @@
 }
 
 .hero h1 span {
-  color: var(--surface-warm);
+  color: var(--on-action);
 }
 
-.heroCopy > p:last-child {
+.heroCopy>p:last-child {
   margin: 0;
 
-  color: #5b3c14;
+  color: var(--hero-muted);
 
   font-size:
     var(--font-size-small);
@@ -247,14 +225,13 @@
 .period {
   padding: var(--space-4);
 
-  color: #5b3c14;
+  color: var(--hero-muted);
 
   background:
     rgba(255, 240, 196, 0.27);
 
   border:
-    1px solid
-    rgba(91, 60, 20, 0.13);
+    1px solid rgba(91, 60, 20, 0.13);
 }
 
 .export {
@@ -263,12 +240,10 @@
   padding: var(--space-4);
 
   border:
-    1px solid
-    rgba(32, 23, 12, 0.19);
+    1px solid rgba(32, 23, 12, 0.19);
 
-  color: var(--beige);
-
-  background: var(--gris-dark);
+  color: var(--on-action);
+  background: var(--action-bg);
 
   cursor: pointer;
 
@@ -278,7 +253,7 @@
 }
 
 .export:hover {
-  background: var(--marron);
+  background: var(--action-hover);
 
   transform:
     translateY(-1px);
@@ -297,9 +272,7 @@
   margin: 0 auto;
 
   padding:
-    0
-    var(--space-6)
-    var(--space-10);
+    0 var(--space-6) var(--space-10);
 
   box-sizing: border-box;
 }
@@ -324,12 +297,7 @@
   transform:
     translateY(-27px);
 }
-.metric:nth-child(even){
-  transform:rotate(4deg);
-}
-.metric:nth-child(odd){
-  transform:rotate(-4deg);
-}
+
 .metric {
   position: relative;
 
@@ -349,21 +317,28 @@
 
   overflow: hidden;
 
-  border:
-    1px solid
-    rgba(255, 255, 255, 0.045);
+  border: 1px solid var(--card-border);
 
   border-radius: var(--radius);
 
   color:
     var(--dashboard-text);
 
-  background:
-    var(--dashboard-elevated);
+  background: var(--card-bg);
 
-  box-shadow:
-    0 8px 18px
-    rgba(0, 0, 0, 0.13);
+  box-shadow: var(--card-shadow);
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.18s ease;
+}
+
+.metric:hover {
+  background: var(--card-hover-bg);
+  border-color: var(--accent-border);
+  box-shadow: var(--shadow);
+  transform: translateY(-2px);
 }
 
 .metric::after {
@@ -377,23 +352,21 @@
 
   content: "";
 
-  border:
-    14px solid
-    rgba(255, 255, 255, 0.035);
+  border: 14px solid var(--accent-soft);
 
   border-radius: 50%;
 }
 
 .tone1 {
-  background: #38201d;
+  background: var(--card-bg);
 }
 
 .tone2 {
-  background: #24251f;
+  background: var(--card-bg);
 }
 
 .tone3 {
-  background: #3d211f;
+  background: var(--card-bg);
 }
 
 .metricHeading {
@@ -403,7 +376,7 @@
 
   gap: var(--space-2);
 
-  color: #aaa79c;
+  color: var(--text-secondary);
 
   font-size:
     var(--font-size-regular);
@@ -423,7 +396,7 @@
 
   flex-shrink: 0;
 
-  color: var(--gris-dark);
+  /* fill: var(--on-action); */
 
   background:
     var(--dashboard-accent);
@@ -438,7 +411,7 @@
 }
 
 .tone2 .metricIcon {
-  background: #d2d56a;
+  background: var(--accent);
 }
 
 .tone3 .metricIcon {
@@ -462,9 +435,7 @@
   display: block;
 
   margin:
-    var(--space-2)
-    0
-    2px;
+    var(--space-2) 0 2px;
 
   color:
     var(--dashboard-text);
@@ -515,7 +486,7 @@
   width: 2rem;
   height: 2rem;
 
-  color: var(--gris-dark);
+  color: var(--on-action);
 
   background:
     var(--dashboard-accent);
@@ -548,8 +519,7 @@
   display: grid;
 
   grid-template-columns:
-    minmax(0, 2.3fr)
-    minmax(260px, 1fr);
+    minmax(0, 2.3fr) minmax(260px, 1fr);
 
   gap: var(--space-6);
 
@@ -561,15 +531,13 @@
 
   padding: var(--space-6);
 
-  border:
-    1px solid
-    rgba(255, 255, 255, 0.055);
+  border: 1px solid var(--card-border);
 
   border-radius:
     var(--radius-md);
 
-  background:
-    var(--dashboard-panel);
+  background: var(--card-bg);
+  box-shadow: var(--card-shadow);
 }
 
 .panelHeader {
@@ -612,9 +580,7 @@
 
 .panelHeader p:not(.kicker) {
   margin:
-    var(--space-1)
-    0
-    0;
+    var(--space-1) 0 0;
 
   color:
     var(--dashboard-muted);
@@ -647,8 +613,7 @@
 
 .ranges button {
   padding:
-    var(--space-2)
-    var(--space-3);
+    var(--space-2) var(--space-3);
 
   border: 0;
 
@@ -673,7 +638,7 @@
 }
 
 .ranges button[aria-pressed="true"] {
-  color: var(--gris-dark);
+  color: var(--on-action);
 
   background:
     var(--dashboard-accent);
@@ -687,9 +652,7 @@
   gap: var(--space-2);
 
   margin:
-    var(--space-5)
-    0
-    var(--space-2);
+    var(--space-5) 0 var(--space-2);
 }
 
 .chartSummary strong {
@@ -718,7 +681,9 @@
 /* =========================================================
    AGENDA / CALENDAR
    ========================================================= */
-
+.calendarControls button .MuiSvgIcon-root, .calendarControls button svg   {
+  fill: var(--bordo);
+}
 .agenda {
   min-height: 270px;
 }
@@ -744,8 +709,7 @@
   padding: 0;
 
   border:
-    1px solid
-    rgba(255, 255, 255, 0.045);
+    1px solid rgba(255, 255, 255, 0.045);
 
   border-radius:
     var(--radius-xs);
@@ -768,7 +732,7 @@
   color:
     var(--dashboard-text);
 
-  background: #2d2c27;
+  background: var(--surface-muted);
 
   transform:
     translateY(-1px);
@@ -792,7 +756,7 @@
 .calendarWeek {
   margin-top: var(--space-6);
 
-  color: #69675f;
+  color: var(--text-muted);
 
   font-size:
     var(--font-size-small);
@@ -804,7 +768,7 @@
   margin-top: var(--space-3);
 }
 
-.calendarGrid > span {
+.calendarGrid>span {
   position: relative;
 
   display: grid;
@@ -816,7 +780,7 @@
 
   justify-self: center;
 
-  color: #aaa79c;
+  color: var(--text-secondary);
 
   font-size:
     var(--font-size-small);
@@ -825,7 +789,7 @@
 }
 
 .calendarGrid .selectedDay {
-  color: var(--gris-dark);
+  color: var(--on-action);
 
   background:
     var(--dashboard-accent);
@@ -856,8 +820,7 @@
   bottom: -5px;
 
   box-shadow:
-    0 0 0 2px
-    var(--dashboard-panel);
+    0 0 0 2px var(--dashboard-panel);
 }
 
 /* =========================================================
@@ -877,12 +840,10 @@
   margin-top: var(--space-5);
 
   padding:
-    var(--space-3)
-    var(--space-4);
+    var(--space-3) var(--space-4);
 
   border-left:
-    2px solid
-    var(--dashboard-accent);
+    2px solid var(--dashboard-accent);
 
   border-radius:
     var(--radius-sm);
@@ -1013,11 +974,7 @@
   display: grid;
 
   grid-template-columns:
-    32px
-    minmax(130px, 1.5fr)
-    minmax(80px, 0.8fr)
-    minmax(110px, 0.9fr)
-    minmax(86px, auto);
+    32px minmax(130px, 1.5fr) minmax(80px, 0.8fr) minmax(110px, 0.9fr) minmax(86px, auto);
 
   align-items: center;
 
@@ -1026,8 +983,7 @@
   min-height: 54px;
 
   border-top:
-    1px solid
-    rgba(255, 255, 255, 0.055);
+    1px solid rgba(255, 255, 255, 0.055);
 }
 
 .sessionAvatar,
@@ -1093,13 +1049,12 @@
   overflow: hidden;
 
   padding:
-    var(--space-1)
-    var(--space-2);
+    var(--space-1) var(--space-2);
 
   border-radius:
     var(--radius-xs);
 
-  color: #aaa79c;
+  color: var(--text-secondary);
 
   background:
     var(--dashboard-elevated);
@@ -1136,7 +1091,7 @@
     var(--dashboard-accent);
 }
 
-.sessionDate > span {
+.sessionDate>span {
   color:
     var(--dashboard-text);
 
@@ -1182,11 +1137,11 @@
 }
 
 .accessAvailable {
-  color: #73c98f;
+  color: var(--success-text);
 }
 
 .accessAvailable i {
-  background: #73c98f;
+  background: var(--success-text);
 }
 
 .accessUpcoming {
@@ -1206,7 +1161,7 @@
 .activityPanel {
   min-height: 200px;
 
-  background: #30201e;
+  background: var(--surface-warm);
 }
 
 .activityPanel .kicker {
@@ -1241,7 +1196,7 @@
 
 }
 
-.activity > div {
+.activity>div {
   display: flex;
 
   align-items: center;
@@ -1252,11 +1207,10 @@
     var(--space-3);
 
   border-bottom:
-    1px solid
-    rgba(255, 255, 255, 0.07);
+    1px solid rgba(255, 255, 255, 0.07);
 }
 
-.activity > div:last-child {
+.activity>div:last-child {
   padding-bottom: 0;
 
   border-bottom: 0;
@@ -1265,25 +1219,25 @@
 .activityAvatar {
   flex-shrink: 0;
 
-  color: var(--gris-dark);
+  color: var(--on-action);
 
   background:
     var(--dashboard-accent);
+  font-weight: var(--font-light);
 }
 
 .activity p {
   margin:
-    var(--space-1)
-    0;
+    var(--space-1) 0;
 
-  color: #aaa79c;
+  color: var(--text-secondary);
 
   font-size:
     var(--font-size-small);
 }
 
 .activity small {
-  color: #77756e;
+  color: var(--text-muted);
 
   font-size:
     var(--font-size-small);
@@ -1295,10 +1249,9 @@
 
 .empty {
   padding:
-    var(--space-8)
-    var(--space-1);
+    var(--space-8) var(--space-1);
 
-  color: #85837c;
+  color: var(--text-secondary);
 
   font-size:
     var(--font-size-small);
@@ -1315,8 +1268,7 @@
 
 .error button {
   padding:
-    var(--space-3)
-    var(--space-4);
+    var(--space-3) var(--space-4);
 
   border: 0;
 
@@ -1334,25 +1286,22 @@
    ========================================================= */
 
 @media (max-width: 900px) {
-    .activityAvatar {
+  .activityAvatar {
     margin: 0;
   }
+
   .dashboard {
     /* margin: -22px; */
   }
 
   .hero {
     padding:
-      28px
-      24px
-      70px;
+      28px 24px 70px;
   }
 
   .body {
     padding:
-      0
-      var(--space-4)
-      var(--space-8);
+      0 var(--space-4) var(--space-8);
   }
 
   .grid {
@@ -1361,30 +1310,27 @@
 }
 
 @media (max-width: 700px) {
-    .activityAvatar {
+  .activityAvatar {
     margin: 0;
   }
+
   .metrics {
     display: grid;
 
     grid-template-columns:
-      repeat(
-        2,
-        minmax(0, 1fr)
-      );
+      repeat(2,
+        minmax(0, 1fr));
 
     gap: var(--space-4);
   }
 
   .sessionRow {
     grid-template-columns:
-      32px
-      minmax(100px, 1fr)
-      minmax(100px, auto);
+      32px minmax(100px, 1fr) minmax(100px, auto);
   }
 
-  .sessionRow > :nth-child(3),
-  .sessionRow > :nth-child(5) {
+  .sessionRow> :nth-child(3),
+  .sessionRow> :nth-child(5) {
     display: none;
   }
 }
@@ -1393,6 +1339,7 @@
   .dashboard {
     /* margin: -18px; */
   }
+
   .activityAvatar {
     margin: 0;
   }
@@ -1403,9 +1350,7 @@
     flex-direction: column;
 
     padding:
-      24px
-      18px
-      64px;
+      24px 18px 64px;
   }
 
   .heroActions {
@@ -1414,9 +1359,7 @@
 
   .body {
     padding:
-      0
-      var(--space-3)
-      var(--space-6);
+      0 var(--space-3) var(--space-6);
   }
 
   .metrics {
@@ -1450,13 +1393,11 @@
 
   .sessionRow {
     grid-template-columns:
-      32px
-      minmax(0, 1fr)
-      auto;
+      32px minmax(0, 1fr) auto;
   }
 
-  .sessionRow > :nth-child(3),
-  .sessionRow > :nth-child(5) {
+  .sessionRow> :nth-child(3),
+  .sessionRow> :nth-child(5) {
     display: none;
   }
 
@@ -1468,6 +1409,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .export,
   .calendarControls button {
     transition: none;

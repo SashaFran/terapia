@@ -42,11 +42,11 @@
 }
 
 .item:hover {
-    color: var(--naranja2);
+    color: var(--accent);
 }
 
 .active {
-    color: var(--naranja2);
+    color: var(--accent);
     font-weight: var(--font-bold);
 }
 
@@ -57,7 +57,7 @@
     bottom: 2px;
     left: 0;
     height: 2px;
-    background: var(--naranja2);
+    background: var(--accent);
     border-radius: var(--radius-pill);
 }
 
@@ -334,9 +334,9 @@
     height: 100%;
     padding: 14px 0 18px;
     box-sizing: border-box;
-    color: #f4f2eb;
-    background: #11110f;
-    border-right: 1px solid rgba(255, 255, 255, 0.07);
+    color: var(--text-primary);
+    background: var(--surface);
+    border-right: 1px solid var(--border-soft);
 }
 
 /* =========================================================
@@ -357,7 +357,7 @@
 }
 
 .adminLogo:hover {
-    background: rgba(255, 255, 255, 0.05);
+    background: var(--surface-muted);
 }
 
 .adminLogo:active {
@@ -390,7 +390,7 @@
     width: 42px;
     height: 42px;
     flex: 0 0 42px;
-    color: #9c9a91;
+    color: var(--text-secondary);
     background: transparent;
     border: 1px solid transparent;
     border-radius: 13px;
@@ -403,9 +403,9 @@
 }
 
 .adminNavLink:hover {
-    color: #f4f2eb;
-    background: rgba(255, 255, 255, 0.055);
-    border-color: rgba(255, 255, 255, 0.04);
+    color: var(--text-primary);
+    background: var(--surface-muted);
+    border-color: var(--border-soft);
 }
 
 .adminNavLink:active {
@@ -418,16 +418,16 @@
 }
 
 .adminNavActive {
-    color: #17140d;
-    background: #ffb000;
-    border-color: rgba(255, 176, 0, 0.3);
+    color: var(--on-action);
+    background: var(--action-bg);
+    border-color: var(--action-bg);
     box-shadow:
-        0 8px 22px rgba(255, 176, 0, 0.13);
+        0 8px 22px var(--accent-soft);
 }
 
 .adminNavActive:hover {
-    color: #17140d;
-    background: #ffb000;
+    color: var(--on-action);
+    background: var(--action-hover);
 }
 
 .adminNavActive::before {
@@ -437,7 +437,7 @@
     bottom: 9px;
     left: -7px;
     width: 3px;
-    background: #ff3c2a;
+    background: var(--naranja);
     border-radius:
         0 999px 999px 0;
 }
@@ -447,7 +447,7 @@
    ========================================================= */
 .adminLogo:focus-visible,
 .adminNavLink:focus-visible {
-    outline: 2px solid #ff8800;
+    outline: 2px solid var(--focus-color);
     outline-offset: 3px;
 }
 

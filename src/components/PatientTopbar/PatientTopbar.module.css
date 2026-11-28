@@ -11,15 +11,15 @@
 }
 
 .hero {
-    background: linear-gradient(110deg, #ffc52f 0%, #ffad00 38%, #ff7900 68%, #ff4938 100%);
-    color: #20170c;
+    background: var(--hero-background);
+    color: var(--hero-text);
     border-bottom: 1px solid rgba(61, 37, 8, .12);
 }
 
 .dark {
-    background: #11110f;
-    color: #f7f4ed;
-    border-bottom: 1px solid rgba(255, 255, 255, .07);
+    background: var(--surface);
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--border-soft);
 }
 
 .brand {
@@ -58,15 +58,19 @@ width: 145px;
     white-space: nowrap;
 }
 .brandTextHero{
-    color: #34210ca8;
+    color: var(--hero-text);
 }
 .brandTextDark{
-    color: var(--beige);
+    color: var(--text-primary);
+}
+
+:global(html[data-theme="light"]) .dark .brandText {
+    filter: brightness(0);
 }
 
 .hero .brand span {
-    color: rgba(52, 33, 12, .66);
-    border-left-color: rgba(52, 33, 12, .2);
+    color: var(--hero-muted);
+    border-left-color: var(--border-strong);
 }
 
 .profileWrap {
@@ -127,10 +131,11 @@ width: 145px;
     right: 0;
     z-index: 1700;
     width: 270px;
-    background: #211f1b;
+    background: var(--surface);
     border-radius: 14px;
     box-shadow: 0 18px 45px rgba(0, 0, 0, .3);
-    color: #f7f4ed;
+    color: var(--text-primary);
+    border: 1px solid var(--border-default);
     overflow: hidden;
 }
 
@@ -147,8 +152,8 @@ width: 145px;
     width: 40px;
     height: 40px;
     flex: 0 0 40px;
-    color: #201f1b;
-    background: linear-gradient(145deg, #ffd262, #ff8800);
+    color: var(--on-action);
+    background: var(--action-bg);
     border-radius: 50%;
     font-size: var(--font-size-mid);
     font-weight: 800;
@@ -168,7 +173,7 @@ width: 145px;
 
 .menuIdentity span {
     overflow: hidden;
-    color: #aaa79c;
+    color: var(--text-secondary);
     font-size: var(--font-size-small);
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -179,7 +184,7 @@ width: 145px;
     flex-direction: column;
     gap: 6px;
     padding: 12px 16px;
-    color: #aaa79c;
+    color: var(--text-secondary);
     border-top: 1px solid #39352e;
     border-bottom: 1px solid #39352e;
     font-size: var(--font-size-small);
@@ -195,7 +200,7 @@ width: 145px;
     width: calc(100% - 16px);
     padding: 13px 16px;
     background: transparent;
-    color: #b42318;
+    color: var(--text-danger);
     border: 0;
     cursor: pointer;
     font-size: var(--font-size-small);
@@ -204,8 +209,8 @@ width: 145px;
 }
 
 .logoutButton:hover {
-    color: #8f1b13;
-    background: #fff0ee;
+    color: var(--text-danger);
+    background: var(--surface-danger);
 }
 
 @media(max-width:600px) {

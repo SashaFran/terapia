@@ -6,8 +6,7 @@
 
   color-scheme: light;
   color: var(--text-primary);
-  /* background-color: var(--app-bg); */
-  background: #f4f2ee;
+  background: var(--app-bg);
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -20,18 +19,18 @@
      Colores de identidad. No usar directamente para todo.
   ========================================================= */
 
-  --naranja: #ffb000;
-  --naranja2: #ff8800;
-  --rojo: #ff3c2a;
+  --naranja: #a45b3b;
+  --naranja2: #762332;
+  --rojo: #9f3c42;
 
-  --bordo: #6a040f;
-  --bordo-light: #900020;
+  --bordo: #762332;
+  --bordo-light: #8d3041;
 
-  --beige: #f2e9e2;
-  --marron: #35251c;
+  --beige: #eee8e5;
+  --marron: #292521;
 
-  --opuesto: #6933ff;
-  --opuesto-light: #7c4dff;
+  --opuesto: #762332;
+  --opuesto-light: #8d3041;
 
   --verde: #28c66f;
 
@@ -40,27 +39,30 @@
      NEUTRALS
   ========================================================= */
 
-  --gris-bg: #f5f6fa;
-  --gris: #d8dce3;
-  --gris-med: #595f66;
-  --gris-dark: #2c2c2c;
+  --gris-bg: #f4f3f0;
+  --gris: #e5e1dc;
+  --gris-med: #6b645e;
+  --gris-dark: #2f2b28;
 
 
   /* =========================================================
      APPLICATION SURFACES
   ========================================================= */
 
-  --app-bg: #f6f7f8;
+  --app-bg: #f4f3f0;
 
   --surface: #ffffff;
-  --surface-muted: #f8f9fa;
-  --surface-subtle: #fbfbfc;
-  --surface-warm: #fffaf5;
+  --surface-muted: #f3efec;
+  --surface-subtle: #f7f5f1;
+  --surface-warm: #eee8e5;
 
-  --surface-selected: var(--beige);
+  --surface-selected: #ebe5e2;
   --surface-success: #edf7f0;
   --surface-warning: #fff8e8;
   --surface-danger: #fff1f1;
+  --card-bg: var(--surface);
+  --card-border: #e5e1dc;
+  --card-hover-bg: var(--surface-subtle);
 
 
   /* =========================================================
@@ -71,15 +73,15 @@
 
   --text-primary: var(--font-color);
   --text-secondary: var(--gris-med);
-  --text-muted: #777d84;
-  --text-subtle: #9ca1a7;
-  --text-disabled: #b7bbc0;
+  --text-muted: #6b645e;
+  --text-subtle: #8c847d;
+  --text-disabled: #aaa39d;
 
-  --accent-text: #934300;
+  --accent-text: #762332;
 
-  --success-text: #17683b;
-  --warning-text: #8a5a12;
-  --text-danger: var(--bordo-light);
+  --success-text: #276343;
+  --warning-text: #80551c;
+  --text-danger: #8d3041;
 
 
   /* =========================================================
@@ -90,23 +92,26 @@
   --action-hover: var(--bordo-light);
   --on-action: #ffffff;
 
-  --accent: var(--naranja2);
-  --accent-hover: #e97800;
-  --accent-soft: rgba(255, 136, 0, 0.08);
-  --accent-border: rgba(255, 136, 0, 0.22);
+  --accent: var(--bordo);
+  --accent-hover: #8d3041;
+  --accent-soft: rgba(118, 35, 50, 0.08);
+  --accent-border: rgba(118, 35, 50, 0.22);
 
-  --focus-color: var(--opuesto);
+  --focus-color: var(--bordo-light);
 
 
   /* =========================================================
      BORDERS
   ========================================================= */
 
-  --border-soft: rgba(53, 37, 28, 0.08);
-  --border-default: rgba(53, 37, 28, 0.12);
-  --border-strong: rgba(53, 37, 28, 0.2);
+  --border-soft: #e5e1dc;
+  --border-default: #ded8d2;
+  --border-strong: #c9c1b9;
 
-  --control-border: #777b80;
+  --control-border: #8c847d;
+  --hero-background: linear-gradient(120deg, #f1efeb 0%, #f7f5f1 52%, #f4f0eb 100%);
+  --hero-text: #292521;
+  --hero-muted: #6b645e;
 
 
   /* =========================================================
@@ -193,6 +198,7 @@
   --shadow-hover:
     0 4px 8px rgba(20, 25, 30, 0.03),
     0 14px 32px rgba(20, 25, 30, 0.07);
+  --card-shadow: var(--shadow-sm);
 
 
   /* =========================================================
@@ -234,6 +240,62 @@
 
   --question-font-size:
     clamp(1.125rem, 1rem + 1vw, 1.5rem);
+  --hero-background: linear-gradient(120deg, #292823 0%, #1c1c19 55%, #302726 100%);
+  --hero-text: #f1ece7;
+  --hero-muted: #b7aea5;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --naranja: #d8a34d;
+  --naranja2: #c17b55;
+  --rojo: #d06b6b;
+  --bordo: #a8495b;
+  --bordo-light: #c26a79;
+  --beige: #332d2a;
+  --marron: #f1ece7;
+  --gris-bg: #1c1b19;
+  --gris: #393632;
+  --gris-med: #b7aea5;
+  --gris-dark: #f1ece7;
+  --app-bg: #11110f;
+  --surface: #1c1c19;
+  --surface-muted: #24231f;
+  --surface-subtle: #292823;
+  --surface-warm: #332d2a;
+  --surface-selected: #3a2a2b;
+  --surface-success: #1e3026;
+  --surface-warning: #332b1e;
+  --surface-danger: #352326;
+  --card-bg: var(--surface);
+  --card-border: rgba(255, 255, 255, 0.1);
+  --card-hover-bg: var(--surface-muted);
+  --font-color: #f1ece7;
+  --text-primary: #f1ece7;
+  --text-secondary: #b7aea5;
+  --text-muted: #9c948c;
+  --text-subtle: #827a73;
+  --text-disabled: #6b655f;
+  --accent-text: #d8a34d;
+  --success-text: #83c39a;
+  --warning-text: #dfb871;
+  --text-danger: #d88791;
+  --action-bg: #762332;
+  --action-hover: #963b4e;
+  --on-action: #ffffff;
+  --accent: #d8a34d;
+  --accent-hover: #e2b96f;
+  --accent-soft: rgba(216, 163, 77, 0.12);
+  --accent-border: rgba(216, 163, 77, 0.28);
+  --focus-color: #d8a34d;
+  --border-soft: rgba(255, 255, 255, 0.08);
+  --border-default: rgba(255, 255, 255, 0.13);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --control-border: #817970;
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2), 0 4px 12px rgba(0, 0, 0, 0.18);
+  --shadow: 0 2px 5px rgba(0, 0, 0, 0.2), 0 8px 24px rgba(0, 0, 0, 0.22);
+  --shadow-hover: 0 4px 8px rgba(0, 0, 0, 0.22), 0 14px 32px rgba(0, 0, 0, 0.3);
 }
 .patientRow {
   border-bottom: 1px solid var(--border-soft);
@@ -247,17 +309,9 @@
 .floatingPanel {
   box-shadow: var(--shadow-hover);
 }
-html{
-  background:
-    linear-gradient(
-      135deg,
-      rgba(255, 255, 255, 0.92) 0%,
-      rgba(255, 255, 255, 0.97) 52%,
-      rgba(255, 250, 245, 0.9) 100%
-    );
-
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+html {
+  min-height: 100%;
+  background: var(--app-bg);
 }
 a {
   font-weight: 500;
@@ -269,8 +323,101 @@ body {
   display: block;
   min-height: 100vh;
   font-family: var(--font-family-body);
+  color: var(--text-primary);
+  background: var(--app-bg);
   overflow: auto;
 
+}
+
+.MuiSvgIcon-root {
+  color: var(--dashboard-bg);
+}
+
+.calendarControls .MuiSvgIcon-root {
+  fill: var(--dashboard-orange);
+}
+
+.staticon{
+  color: var(--on-action);
+}
+
+button,
+input,
+select,
+textarea {
+  color: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+::selection {
+  color: var(--on-action);
+  background: var(--action-bg);
+}
+
+.MuiPaper-root,
+.MuiDialog-paper,
+.MuiPopover-paper,
+.MuiMenu-paper {
+  color: var(--text-primary);
+  background-color: var(--surface);
+  border-color: var(--border-default);
+}
+
+.MuiInputBase-root,
+.MuiInputBase-input,
+.MuiFormLabel-root {
+  color: var(--text-primary);
+}
+
+.MuiOutlinedInput-notchedOutline {
+  border-color: var(--control-border);
+}
+
+.MuiCheckbox-root.Mui-checked,
+.MuiRadio-root.Mui-checked,
+.MuiSwitch-switchBase.Mui-checked {
+  color: var(--accent);
+}
+
+.MuiInputLabel-root.Mui-focused {
+  color: var(--accent);
+}
+
+.MuiButton-containedPrimary {
+  color: var(--on-action);
+  background-color: var(--action-bg);
+}
+
+.MuiButton-containedPrimary:hover {
+  background-color: var(--action-hover);
+}
+
+.MuiButton-outlined {
+  color: var(--accent);
+  border-color: var(--border-strong);
+}
+
+.MuiTableCell-root {
+  color: var(--text-primary);
+  border-color: var(--border-soft);
+}
+
+.MuiTableHead-root,
+.MuiTableRow-root:hover {
+  background-color: var(--surface-muted);
+}
+
+.MuiMenuItem-root:hover,
+.MuiMenuItem-root.Mui-selected {
+  background-color: var(--surface-selected);
 }
 
 #root {

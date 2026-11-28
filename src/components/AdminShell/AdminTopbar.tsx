@@ -440,7 +440,7 @@ export default function AdminTopbar() {
         <img className={styles.brandSymbol} src={logo} alt="" />
         <img
           className={styles.brandText}
-          src={isDashboard ? logoText : logoTextDark}
+          src={logoTextDark}
           alt="JOIN SOLUTION"
         />
         <span className={isDashboard ? styles.brandTextHero : styles.brandTextDark}>

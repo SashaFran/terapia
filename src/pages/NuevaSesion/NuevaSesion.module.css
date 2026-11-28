@@ -41,7 +41,7 @@
 .sectionHeader h3 {
   margin: 0;
 
-  color: var(--beige);
+  color: var(--text-primary);
 
   font-size: var(--font-size-h3);
   font-weight: 700;
@@ -159,7 +159,7 @@ flex: 1 1 0;
 }
 
 .fieldCard label {
-  color: var(--beige);
+  color: var(--text-primary);
 
   font-size: var(--font-size-mid);
   font-weight: 700;
@@ -224,7 +224,7 @@ flex: 1 1 0;
 .fieldHelp {
   min-height: 14px;
 
-  color: var(--beige);
+  color: var(--text-secondary);
 
   font-size: var(--font-size-small);
 
@@ -319,8 +319,8 @@ display: flex;
   background:
     linear-gradient(
       90deg,
-      #ffb000,
-      #ff8800,
+      var(--accent),
+      var(--accent-hover),
       #ff4438
     );
 
@@ -404,7 +404,7 @@ display: flex;
   background:
     linear-gradient(
       135deg,
-      #ffb000,
+      var(--accent),
       #ff6438
     );
 
@@ -601,7 +601,7 @@ display: flex;
   background:
     linear-gradient(
       135deg,
-      #ffb000,
+      var(--accent),
       #ff6538
     );
 

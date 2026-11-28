@@ -16,7 +16,7 @@
   overflow: hidden;
 
   color: var(--font-color);
-  background: #494740;
+  background: var(--app-bg);
 
   font-family: var(--font-family-body);
 }
@@ -43,7 +43,7 @@
       circle at 8% 30%,
       color-mix(
         in srgb,
-        var(--naranja) 18%,
+        var(--naranja) 7%,
         transparent
       ) 0%,
       transparent 28%
@@ -52,7 +52,7 @@
       circle at 92% 78%,
       color-mix(
         in srgb,
-        var(--rojo) 9%,
+        var(--rojo) 4%,
         transparent
       ) 0%,
       transparent 30%
@@ -82,19 +82,19 @@
 
       color-mix(
         in srgb,
-        var(--naranja) 68%,
+        var(--naranja) 20%,
         transparent
       ) 0%,
 
       color-mix(
         in srgb,
-        var(--naranja) 38%,
+        var(--naranja) 12%,
         transparent
       ) 22%,
 
       color-mix(
         in srgb,
-        var(--naranja2) 18%,
+        var(--naranja2) 6%,
         transparent
       ) 43%,
 
@@ -103,7 +103,7 @@
 
   filter: blur(2.8rem);
 
-  opacity: 0.95;
+  opacity: 0.55;
 
   transform:
     rotate(-12deg)
@@ -315,7 +315,8 @@
 
   overflow: hidden;
 
-  background: var(--gris-dark);
+  background: var(--surface);
+  border: 1px solid var(--border-default);
 
   border-radius: 1.75rem;
 
@@ -364,15 +365,8 @@
 
   overflow: hidden;
 
-  color: var(--gris-dark);
-
-  background:
-    linear-gradient(
-      145deg,
-      #ffd24c 0%,
-      var(--naranja) 43%,
-      var(--naranja2) 115%
-    );
+  color: var(--hero-text);
+  background: var(--hero-background);
 }
 
 
@@ -500,7 +494,7 @@
 }
 
 .introduction h1 span {
-  color: var(--beige);
+  color: var(--accent);
   font-weight: var(--font-regular);
 }
 
@@ -622,7 +616,7 @@ position: relative;
   place-items: center;
   width: 100%;
   padding: 4rem;
-  background: var(--gris-dark);
+  background: var(--surface);
 }
 
 .accessInner {
@@ -645,7 +639,7 @@ position: relative;
 .accessHeader h2 {
   margin: 0;
 
-  color: var(--beige);
+  color: var(--text-primary);
 
   font-family: var(--font-family-header);
   font-size: clamp(2rem, 3.2vw, 2.75rem);
@@ -692,15 +686,9 @@ position: relative;
 
   padding: 1.25rem 1.15rem;
 
-  color: var(--beige);
-  background: color-mix(
-    in srgb,
-    var(--beige) 4%,
-    var(--gris-dark)
-  );
-
-  border: 0.0625rem solid
-    color-mix(in srgb, var(--beige) 10%, transparent);
+  color: var(--text-primary);
+  background: var(--surface);
+  border: 1px solid var(--border-default);
 
   border-radius: 1rem;
 
@@ -717,18 +705,8 @@ position: relative;
 }
 
 .accessCard:hover {
-  background: color-mix(
-    in srgb,
-    var(--beige) 7%,
-    var(--gris-dark)
-  );
-
-  border-color:
-    color-mix(
-      in srgb,
-      var(--naranja) 38%,
-      transparent
-    );
+  background: var(--surface-subtle);
+  border-color: var(--accent-border);
 
   box-shadow:
     0 0.8rem 2rem rgba(0, 0, 0, 0.12);
@@ -771,13 +749,13 @@ position: relative;
 }
 
 .patientIcon {
-  color: var(--gris-dark);
-  background: var(--naranja);
+  color: var(--on-action);
+  background: var(--action-bg);
 }
 
 .teamIcon {
-  color: var(--beige);
-  background: var(--rojo);
+  color: var(--on-action);
+  background: var(--naranja);
 }
 
 
@@ -795,7 +773,7 @@ position: relative;
 }
 
 .cardContent strong {
-  color: var(--beige);
+  color: var(--text-primary);
 
   font-family: var(--font-family-body);
   font-size: var(--font-size-mid);
@@ -839,13 +817,13 @@ position: relative;
 }
 
 .patientArrow {
-  color: var(--gris-dark);
-  background: var(--naranja);
+  color: var(--on-action);
+  background: var(--action-bg);
 }
 
 .teamArrow {
-  color: var(--beige);
-  background: var(--rojo);
+  color: var(--on-action);
+  background: var(--naranja);
 }
 
 .accessCard:hover .cardArrow {
@@ -1006,7 +984,7 @@ position: relative;
 @media (max-width: 37.5rem) {
   .page {
     padding: 0;
-    background: var(--gris-dark);
+    background: var(--surface);
   }
 
   .shell {

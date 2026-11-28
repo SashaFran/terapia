@@ -6,7 +6,7 @@
   width: 100%;
   min-width: 0;
 
-  color: #f4f2eb;
+  color: var(--text-primary);
 }
 
 .layout {
@@ -46,9 +46,9 @@
 
   margin: 0 0 10px;
 
-  color: #ffb000;
+  color: var(--accent);
 
-  font-size: var(--font-size-xsmall);
+  font-size: var(--font-size-small);
   font-weight: 800;
 
   letter-spacing: 1.7px;
@@ -58,7 +58,7 @@
 .pageHeader h1 {
   margin: 0 0 8px;
 
-  color: #f4f2eb;
+  color: var(--text-primary);
 
   font-family: var(--font-family-header);
   font-size: clamp(30px, 3vw, 38px);
@@ -133,14 +133,12 @@
 
   padding: 22px 20px;
 
-  color: #f4f2eb;
-  background: #211f1b;
+  color: var(--text-primary);
+  background: var(--card-bg);
 
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--card-border);
   border-radius: 15px;
-
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.015);
+  box-shadow: var(--card-shadow);
 
   transition:
     border-color 0.18s ease,
@@ -149,14 +147,15 @@
 }
 
 .metricaCard:hover {
-  background: #24221e;
-
-  border-color: rgba(255, 176, 0, 0.14);
+  background: var(--card-hover-bg);
+  border-color: var(--accent-border);
 
   transform: translateY(-1px);
 }
 
-
+.metricaCard:hover div > *{
+  color: var(--text-primary);
+}
 /* =========================================================
    METRIC ICON
    ========================================================= */
@@ -164,17 +163,14 @@
 .statIcon {
   display: grid;
   place-items: center;
-
   width: 43px;
   height: 43px;
-
   flex: 0 0 43px;
-
-  color: #17140d;
-  background: #ffb000;
-
+  color: var(--on-action);
+  background: var(--accent);
   border-radius: 12px;
 }
+
 
 .statIcon svg {
   width: 20px;
@@ -182,13 +178,13 @@
 }
 
 .statIcon.coral {
-  color: #fff8f5;
-  background: #ff4438;
+  color: var(--on-action);
+  background: var(--naranja);
 }
 
 .statIcon.yellow {
-  color: #2d2915;
-  background: #f1d958;
+  color: var(--on-action);
+  background: var(--action-bg);
 }
 
 
@@ -224,7 +220,7 @@ flex-direction: column;
 .metricaValueRow strong {
   flex-shrink: 0;
 
-  color: #f4f2eb;
+  color: var(--text-primary);
 
   font-family: var(--font-family-header);
   font-size: 29px;
@@ -262,11 +258,12 @@ flex-direction: column;
 
   overflow: hidden;
 
-  color: #f4f2eb;
-  background: #211f1b;
+  color: var(--text-primary);
+  background: var(--card-bg);
 
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--card-border);
   border-radius: 17px;
+  box-shadow: var(--card-shadow);
 }
 
 
@@ -286,13 +283,13 @@ flex-direction: column;
   gap: 20px;
   padding: 20px;
 
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  border-bottom: 1px solid var(--card-border);
 }
 
 .tableHeader h2 {
   margin: 0 0 6px;
 
-  color: #f4f2eb;
+  color: var(--text-primary);
 
   font-family: var(--font-family-header);
   font-size: 16px;
@@ -304,7 +301,7 @@ flex-direction: column;
 .tableHeader p {
   margin: 0;
 
-  color: #77756e;
+  color: var(--text-muted);
 
   font-size: var(--font-size-xsmall);
 }
@@ -360,16 +357,17 @@ flex-direction: column;
    ========================================================= */
 
 .tablaSesiones thead {
-  background: #191915;
+  background: var(--surface-muted);
+  color: var(--text-primary);
 }
 
 .tablaSesiones th {
   padding: 13px 20px;
 
-  color: #66645e;
+  color: var(--text-secondary);
   background: transparent;
 
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid var(--border-soft);
 
   font-size: var(--font-size-small);
   font-weight: 700;
@@ -388,9 +386,9 @@ flex-direction: column;
 .tablaSesiones td {
   padding: 16px 20px;
 
-  color: #bbb8b0;
+  color: var(--text-secondary);
 
-  border-bottom: 1px solid rgba(255, 255, 255, 0.055);
+  border-bottom: 1px solid var(--border-soft);
 
   font-size: var(--font-size-small);
 
@@ -398,13 +396,13 @@ flex-direction: column;
 }
 
 .tablaSesiones tbody tr {
-  background: #211f1b;
+  background: var(--card-bg);
 
   transition: background 0.16s ease;
 }
 
 .tablaSesiones tbody tr:hover {
-  background: #25231f;
+  background: var(--card-hover-bg);
 }
 
 .tablaSesiones tbody tr:last-child td {
@@ -417,7 +415,7 @@ flex-direction: column;
    ========================================================= */
 
 .fecha {
-  color: #77756e;
+  color: var(--text-muted);
 
   font-size: var(--font-size-small);
 
@@ -439,7 +437,7 @@ flex-direction: column;
   padding: 5px 8px;
 
   color: #f1bd48;
-  background: rgba(217, 156, 30, 0.14);
+  background: rgba(217, 156, 30, 0.1);
 
   border-radius: 999px;
 
@@ -496,7 +494,7 @@ flex-direction: column;
 
   max-width: 190px;
 
-  color: #e7e4dc;
+  color: var(--bordo);
 
   font-size: var(--font-size-small);
   font-weight: 700;
@@ -510,7 +508,7 @@ flex-direction: column;
 
   max-width: 190px;
 
-  color: #66645e;
+  color: var(--text-secondary);
 
   font-size: var(--font-size-small);
 
@@ -535,14 +533,14 @@ flex-direction: column;
 
   padding: 0 12px;
 
-  color: #c7c3ba;
+  color: var(--bordo);
   background: transparent;
 
   border: 1px solid rgba(255, 255, 255, 0.13);
   border-radius: 8px;
 
   font: inherit;
-  font-size: var(--font-size-xsmall);
+  font-size: var(--font-size-small);
   font-weight: 500;
 
   white-space: nowrap;
@@ -555,10 +553,9 @@ flex-direction: column;
 }
 
 .observacionButton:hover {
-  color: #17140d;
-  background: #ffb000;
-
-  border-color: #ffb000;
+  color: var(--on-action);
+  background: var(--accent);
+  border-color: var(--accent);
 }
 
 .actionIcon {
@@ -570,17 +567,17 @@ flex-direction: column;
 
   flex: 0 0 18px;
 
-  color: #ffb000;
+  color: var(--accent);
   background: rgba(255, 176, 0, 0.12);
 
   border-radius: 50%;
-
-  font-size: var(--font-size-xsmall);
+  align-content: center;
+  font-size: var(--font-size-small);
   font-weight: 800;
 }
 
 .observacionButton:hover .actionIcon {
-  color: #17140d;
+  color: var(--on-action);
   background: rgba(23, 20, 13, 0.12);
 }
 
@@ -602,9 +599,9 @@ flex-direction: column;
 
 .observacionGuardada:hover {
   color: #17140d;
-  background: #ffb000;
+  background: var(--accent);
 
-  border-color: #ffb000;
+  border-color: var(--accent);
 }
 
 .observacionGuardada:hover .actionIcon {
@@ -637,14 +634,14 @@ flex-direction: column;
 
   padding: 0 12px;
 
-  color: #c7c3ba;
+  color: var(--bordo);
   background: transparent;
 
   border: 1px solid rgba(255, 255, 255, 0.13);
   border-radius: 8px;
 
   font: inherit;
-  font-size: var(--font-size-xsmall);
+  font-size: var(--font-size-small);
   font-weight: 500;
 
   white-space: nowrap;
@@ -657,10 +654,10 @@ flex-direction: column;
 }
 
 .downloadButton:hover {
-  color: #17140d;
-  background: #ffb000;
+  color: var(--on-action);
+  background: var(--accent);
 
-  border-color: #ffb000;
+  border-color: var(--accent);
 }
 
 .downloadIcon {
@@ -690,10 +687,10 @@ flex-direction: column;
 
   padding: 12px 20px;
 
-  color: #66645e;
-  background: #211f1b;
+  color: var(--text-secondary);
+  background: var(--card-bg);
 
-  border-top: 1px solid rgba(255, 255, 255, 0.055);
+  border-top: 1px solid var(--card-border);
 
   font-size: var(--font-size-small);
 }
@@ -706,7 +703,7 @@ flex-direction: column;
 }
 
 .tableFooter nav > span {
-  color: #77756e;
+  color: var(--text-muted);
 
   font-size: var(--font-size-small);
 }
@@ -720,10 +717,10 @@ flex-direction: column;
 
   padding: 0;
 
-  color: #aaa79f;
+  color: var(--text-secondary);
   background: transparent;
 
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  border: 1px solid var(--border-default);
   border-radius: 7px;
 
   cursor: pointer;
@@ -735,10 +732,10 @@ flex-direction: column;
 }
 
 .tableFooter button:hover:not(:disabled) {
-  color: #17140d;
-  background: #ffb000;
+  color: var(--on-action);
+  background: var(--action-bg);
 
-  border-color: #ffb000;
+  border-color: var(--action-bg);
 }
 
 .tableFooter button:disabled {
@@ -753,7 +750,7 @@ flex-direction: column;
 .emptyState {
   padding: 48px 20px !important;
 
-  color: #77756e;
+  color: var(--text-muted);
 
   text-align: center;
 }
@@ -772,7 +769,7 @@ flex-direction: column;
 }
 
 .emptyState span {
-  color: #77756e;
+  color: var(--text-muted);
 
   font-size: var(--font-size-xsmall);
 }
@@ -809,7 +806,7 @@ flex-direction: column;
     2px solid
     rgba(255, 255, 255, 0.08);
 
-  border-top-color: #ffb000;
+  border-top-color: var(--accent);
 
   border-radius: 50%;
 

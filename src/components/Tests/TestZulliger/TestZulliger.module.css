@@ -10,19 +10,19 @@
 
 .page {
 
-  --z-bg: #11110f;
+  --z-bg: var(--app-bg);
 
-  --z-card: #211f1c;
+  --z-card: var(--surface);
 
-  --z-inner: #191816;
+  --z-inner: var(--surface-muted);
 
-  --z-text: #f7f4ed;
+  --z-text: var(--text-primary);
 
-  --z-muted: #a7a29a;
+  --z-muted: var(--text-secondary);
 
-  --z-accent: #ffad00;
+  --z-accent: var(--accent);
 
-  --z-border: rgba(255, 255, 255, 0.085);
+  --z-border: var(--border-default);
 
 
 
@@ -182,7 +182,7 @@
 
 
 
-  background: #2b251c;
+  background: var(--surface-muted);
 
   border: 1px solid rgba(255, 173, 0, 0.15);
 
@@ -194,7 +194,7 @@
 
 .timeBlock > span {
 
-  color: #c1b4a0;
+  color: var(--text-secondary);
 
   font-size: 10px;
 
@@ -354,7 +354,7 @@
 
     90deg,
 
-    #ffad00,
+    var(--accent),
 
     #ff9000
 
@@ -1196,7 +1196,7 @@
 
 
 
-  background: #1b1a18;
+  background: var(--surface-muted);
 
   border-top: 1px solid var(--z-border);
 

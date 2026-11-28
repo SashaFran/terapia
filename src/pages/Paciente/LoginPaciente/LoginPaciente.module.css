@@ -32,7 +32,7 @@
 
 
 
-  background: #494740;
+  background: var(--app-bg);
 
 
 
@@ -736,7 +736,7 @@
 
 
 
-  background: var(--gris-dark);
+  background: var(--surface);
 
 
 
@@ -834,19 +834,7 @@
 
 
 
-  background:
-
-    linear-gradient(
-
-      145deg,
-
-      #ffd24c 0%,
-
-      var(--naranja) 43%,
-
-      var(--naranja2) 115%
-
-    );
+  background: var(--hero-background);
 
 }
 
@@ -1344,7 +1332,7 @@ padding: 4rem;
 
 
 
-  background: var(--gris-dark);
+  background: var(--surface);
 
 }
 
@@ -2878,7 +2866,7 @@ svg {
 
     padding: 0;
 
-    background: var(--gris-dark);
+    background: var(--surface);
 
   }
 
@@ -3142,7 +3130,7 @@ svg {
     padding: 0;
     overflow-x: clip;
     overflow-y: visible;
-    background: var(--gris-dark);
+    background: var(--surface);
   }
 
   .ambientBackground {
@@ -3350,4 +3338,47 @@ svg {
   .ambientGlow, .ambientBackground::before {
     animation: none;
   }
+}
+
+.page {
+  color: var(--text-primary);
+  background: var(--app-bg);
+}
+
+.shell {
+  background: var(--surface);
+  border: 1px solid var(--border-default);
+}
+
+.presentation {
+  color: var(--hero-text);
+  background: var(--hero-background);
+}
+
+.presentation :is(h1, h2, h3, p, strong) {
+  color: var(--hero-text);
+}
+
+.presentation h1 span {
+  color: var(--accent);
+}
+
+.loginPanel {
+  color: var(--text-primary);
+  background: var(--surface);
+}
+
+.loginPanel :is(h2, h3, label) {
+  color: var(--text-primary);
+}
+
+.loginPanel .field input {
+  color: var(--text-primary);
+  background: var(--surface-subtle);
+  border-color: var(--control-border);
+}
+
+.loginPanel .field input:focus {
+  border-color: var(--focus-color);
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }

@@ -9,7 +9,7 @@
   display: grid;
   gap: 26px;
 
-  color: #f4f2eb;
+  color: var(--text-primary);
     overflow-y: auto;
     padding: 1.5rem;
 }
@@ -36,9 +36,9 @@
 .eyebrow {
   margin: 0 0 10px;
 
-  color: #ffb000;
+  color: var(--accent);
 
-  font-size: var(--font-size-xsmall);
+  font-size: var(--font-size-small);
   font-weight: 800;
 
   letter-spacing: 1.7px;
@@ -48,7 +48,7 @@
 .pageHeader h1 {
   margin: 0 0 8px;
 
-  color: #f4f2eb;
+  color: var(--text-primary);
 
   font-family: var(--font-family-header);
   font-size: clamp(30px, 3vw, 38px);
@@ -121,18 +121,15 @@
 
   padding: 22px 20px;
 
-  color: #f4f2eb;
-  background: #211f1b;
+  color: var(--text-primary);
+  background: var(--card-bg);
 
   border:
-    1px solid
-    rgba(255, 255, 255, 0.07);
+    1px solid var(--card-border);
 
   border-radius: 15px;
 
-  box-shadow:
-    0 1px 0
-    rgba(255, 255, 255, 0.015);
+  box-shadow: var(--card-shadow);
 
   transition:
     border-color 0.18s ease,
@@ -141,10 +138,9 @@
 }
 
 .metricaCard:hover {
-  background: #24221e;
+  background: var(--card-hover-bg);
 
-  border-color:
-    rgba(255, 176, 0, 0.14);
+  border-color: var(--accent-border);
 
   transform: translateY(-1px);
 }
@@ -157,15 +153,11 @@
 .statIcon {
   display: grid;
   place-items: center;
-
   width: 43px;
   height: 43px;
-
   flex: 0 0 43px;
-
-  color: #17140d;
-  background: #ffb000;
-
+  color: var(--on-action);
+  background: var(--accent);
   border-radius: 12px;
 }
 
@@ -175,13 +167,13 @@
 }
 
 .statIcon.coral {
-  color: #fff8f5;
-  background: #ff4438;
+  color: var(--on-action);
+  background: var(--naranja);
 }
 
 .statIcon.yellow {
-  color: #2d2915;
-  background: #f1d958;
+  color: var(--on-action);
+  background: var(--action-bg);
 }
 
 
@@ -214,7 +206,7 @@
 }
 
 .metricaCard strong {
-  color: #f4f2eb;
+  color: var(--text-primary);
 
   font-family: var(--font-family-header);
   font-size: 29px;
@@ -243,14 +235,14 @@
 
   overflow: hidden;
 
-  color: #f4f2eb;
-  background: #211f1b;
+  color: var(--text-primary);
+  background: var(--card-bg);
 
   border:
-    1px solid
-    rgba(255, 255, 255, 0.07);
+    1px solid var(--card-border);
 
   border-radius: 17px;
+  box-shadow: var(--card-shadow);
 }
 
 
@@ -272,14 +264,13 @@
   padding: 20px;
 
   border-bottom:
-    1px solid
-    rgba(255, 255, 255, 0.07);
+    1px solid var(--card-border);
 }
 
 .tableHeader h2 {
   margin: 0 0 6px;
 
-  color: #f4f2eb;
+  color: var(--text-primary);
 
   font-family: var(--font-family-header);
   font-size: 16px;
@@ -291,9 +282,9 @@
 .tableHeader p {
   margin: 0;
 
-  color: #77756e;
+  color: var(--text-muted);
 
-  font-size: var(--font-size-xsmall);
+  font-size: var(--font-size-small);
 }
 
 
@@ -326,12 +317,11 @@
 
   padding: 0 12px;
 
-  color: #77756e;
-  background: #171713;
+  color: var(--text-muted);
+  background: var(--surface-subtle);
 
   border:
-    1px solid
-    rgba(255, 255, 255, 0.075);
+    1px solid var(--border-default);
 
   border-radius: 10px;
 
@@ -348,10 +338,8 @@
 }
 
 .search:focus-within {
-  background: #191915;
-
-  border-color:
-    rgba(255, 176, 0, 0.55);
+  background: var(--surface);
+  border-color: var(--accent);
 
   outline: none;
 }
@@ -360,7 +348,7 @@
   width: 100%;
   min-width: 0;
 
-  color: #d8d5cc;
+  color: var(--text-primary);
   background: transparent;
 
   border: 0;
@@ -371,7 +359,7 @@
 }
 
 .search input::placeholder {
-  color: #696760;
+  color: var(--text-muted);
 }
 
 
@@ -384,12 +372,11 @@
 
   padding: 0 34px 0 12px;
 
-  color: #c9c6bd;
-  background: #171713;
+  color: var(--text-primary);
+  background: var(--surface-subtle);
 
   border:
-    1px solid
-    rgba(255, 255, 255, 0.075);
+    1px solid var(--border-default);
 
   border-radius: 10px;
 
@@ -407,7 +394,7 @@
 }
 
 .controls select:focus {
-  border-color: #ffb000;
+  border-color: var(--accent);
 }
 
 
@@ -435,18 +422,17 @@
    ========================================================= */
 
 .tablaPacientes thead {
-  background: #191915;
+  background: var(--surface-muted);
 }
 
 .tablaPacientes th {
   padding: 13px 20px;
 
-  color: #66645e;
+  color: var(--text-secondary);
   background: transparent;
 
   border-bottom:
-    1px solid
-    rgba(255, 255, 255, 0.06);
+    1px solid var(--border-soft);
 
   font-size: var(--font-size-small);
   font-weight: 700;
@@ -465,11 +451,10 @@
 .tablaPacientes td {
   padding: 16px 20px;
 
-  color: #bbb8b0;
+  color: var(--text-secondary);
 
   border-bottom:
-    1px solid
-    rgba(255, 255, 255, 0.055);
+    1px solid var(--border-soft);
 
   font-size: var(--font-size-small);
 
@@ -477,14 +462,14 @@
 }
 
 .tablaPacientes tbody tr {
-  background: #211f1b;
+  background: var(--card-bg);
 
   transition:
     background 0.16s ease;
 }
 
 .tablaPacientes tbody tr:hover {
-  background: #25231f;
+  background: var(--card-hover-bg);
 }
 
 .tablaPacientes tbody tr:last-child td {
@@ -537,7 +522,7 @@
 
   max-width: 190px;
 
-  color: #e7e4dc;
+  color: var(--bordo);
 
   font-size: var(--font-size-small);
   font-weight: 700;
@@ -551,7 +536,7 @@
 
   max-width: 190px;
 
-  color: #66645e;
+  color: var(--text-secondary);
 
   font-size: var(--font-size-small);
 
@@ -603,7 +588,7 @@ justify-content: center;
 
 .pendiente {
   color: #f1bd48;
-  background: rgba(217, 156, 30, 0.14);
+  background: rgba(217, 156, 30, 0.1);
 }
 
 .inactivo {
@@ -617,7 +602,7 @@ justify-content: center;
    ========================================================= */
 
 .fecha {
-  color: #77756e !important;
+  color: var(--text-muted) !important;
 
   white-space: nowrap;
 }
@@ -644,7 +629,7 @@ justify-content: center;
 }
 
 .progressCell strong {
-  color: #77756e;
+  color: var(--text-muted);
 
   font-size: var(--font-size-small);
   font-weight: 500;
@@ -670,8 +655,8 @@ justify-content: center;
   background:
     linear-gradient(
       90deg,
-      #ffb000 0%,
-      #ff8800 62%,
+      var(--accent) 0%,
+      var(--accent-hover) 62%,
       #ff3c2a 100%
     );
 
@@ -682,7 +667,9 @@ justify-content: center;
 /* =========================================================
    VIEW BUTTON
    ========================================================= */
-
+.css-1umw9bq-MuiSvgIcon-root{
+  fill:var(#ef6b62)
+}
 .verButton {
   display: flex;
   align-items: center;
@@ -694,7 +681,7 @@ justify-content: center;
 
   padding: 0 12px;
 
-  color: #c7c3ba;
+  color: var(--bordo);
   background: transparent;
 
   border:
@@ -704,7 +691,7 @@ justify-content: center;
   border-radius: 8px;
 
   font: inherit;
-  font-size: var(--font-size-xsmall);
+  font-size: var(--font-size-small);
   font-weight: 500;
 
   white-space: nowrap;
@@ -718,10 +705,10 @@ justify-content: center;
 }
 
 .verButton:hover {
-  color: #17140d;
-  background: #ffb000;
+  color: var(--on-action);
+  background: var(--accent);
 
-  border-color: #ffb000;
+  border-color: var(--accent);
 }
 
 
@@ -738,13 +725,13 @@ justify-content: center;
 
   padding: 48px 20px;
 
-  color: #77756e;
+  color: var(--text-muted);
 
   font-size: var(--font-size-mid);
 }
 
 .emptyState svg {
-  color: #ffb000;
+  color: var(--accent);
 }
 
 .emptyState strong {
@@ -769,13 +756,12 @@ justify-content: center;
 
   padding: 12px 20px;
 
-  color: #66645e;
+  color: var(--text-secondary);
 
-  background: #211f1b;
+  background: var(--card-bg);
 
   border-top:
-    1px solid
-    rgba(255, 255, 255, 0.055);
+    1px solid var(--card-border);
 
   font-size: var(--font-size-small);
 }
@@ -788,7 +774,7 @@ justify-content: center;
 }
 
 .tableFooter nav > span {
-  color: #77756e;
+  color: var(--text-muted);
 
   font-size: var(--font-size-small);
 }
@@ -802,12 +788,11 @@ justify-content: center;
 
   padding: 0;
 
-  color: #aaa79f;
+  color: var(--text-secondary);
   background: transparent;
 
   border:
-    1px solid
-    rgba(255, 255, 255, 0.09);
+    1px solid var(--border-default);
 
   border-radius: 7px;
 
@@ -820,10 +805,10 @@ justify-content: center;
 }
 
 .tableFooter button:hover:not(:disabled) {
-  color: #17140d;
-  background: #ffb000;
+  color: var(--on-action);
+  background: var(--action-bg);
 
-  border-color: #ffb000;
+  border-color: var(--action-bg);
 }
 
 .tableFooter button:disabled {
@@ -840,14 +825,14 @@ justify-content: center;
 .error {
   padding: 30px;
 
-  color: #f4f2eb;
-  background: #211f1b;
+  color: var(--text-primary);
+  background: var(--card-bg);
 
   border:
-    1px solid
-    rgba(255, 255, 255, 0.07);
+    1px solid var(--card-border);
 
   border-radius: 16px;
+  box-shadow: var(--card-shadow);
 }
 
 .error h1 {
@@ -855,14 +840,14 @@ justify-content: center;
 }
 
 .error p {
-  color: #85827a;
+  color: var(--text-secondary);
 }
 
 .error button {
   padding: 10px 16px;
 
   color: #17140d;
-  background: #ffb000;
+  background: var(--accent);
 
   border: 0;
   border-radius: 10px;

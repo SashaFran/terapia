@@ -4,11 +4,11 @@
    ===================================================== */
 
 .container {
-  --nav-bg: #211f1c;
-  --nav-text: #f7f4ed;
-  --nav-muted: #a7a29a;
-  --nav-accent: #ffad00;
-  --nav-border: rgba(255, 255, 255, 0.085);
+  --nav-bg: var(--surface);
+  --nav-text: var(--text-primary);
+  --nav-muted: var(--text-secondary);
+  --nav-accent: var(--accent);
+  --nav-border: var(--border-default);
 
   display: flex;
   flex-direction: column;
@@ -99,7 +99,7 @@
 
 @media (max-width: 650px) {
   .container {
-    gap: 14px;    
+    gap: 14px;
   }
 
   .navigation {

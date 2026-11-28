@@ -5,13 +5,13 @@
    ===================================================== */
 
 .page {
-  --k10-bg: #11110f;
-  --k10-card: #211f1c;
-  --k10-inner: #191816;
-  --k10-text: #f7f4ed;
-  --k10-muted: #a7a29a;
-  --k10-accent: #ffad00;
-  --k10-border: rgba(255, 255, 255, 0.085);
+  --k10-bg: var(--app-bg);
+  --k10-card: var(--surface);
+  --k10-inner: var(--surface-muted);
+  --k10-text: var(--text-primary);
+  --k10-muted: var(--text-secondary);
+  --k10-accent: var(--accent);
+  --k10-border: var(--border-default);
 
   display: flex;
   flex-direction: column;
@@ -82,13 +82,13 @@
   min-width: 148px;
   padding: 16px 20px;
 
-  background: #2b251c;
+  background: var(--surface-muted);
   border: 1px solid rgba(255, 173, 0, 0.15);
   border-radius: 12px;
 }
 
 .timerLabel {
-  color: #c1b4a0;
+  color: var(--text-secondary);
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.1em;
@@ -180,7 +180,7 @@
 
   background: linear-gradient(
     90deg,
-    #ffad00 0%,
+    var(--accent) 0%,
     #ff9000 100%
   );
 
